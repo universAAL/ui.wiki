@@ -1,0 +1,700 @@
+<span style="font-size: small"> [[UI Framework|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] [[General Design Decisions from Consolidation Process|2]] [[UI Framework|3]]  ['''4'''] | </span> <span style="font-size: small"> next >></span>  <p align="right">[{{fullurl:UIwiki|action=pdfbook}} Download UIM wiki pages as a PDF book]</p> 
+
+<font size="6">Example UI Handlers in universAAL</font>
+
+
+{{TOClimit|2}}
+
+==Black box description==
+Common UIs building block is a collection of UI handlers and Supporting UI services.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/ui/Common_UIs_building_block.png|550px|center]]
+
+==Requirements==
+*'''RC3_TR1''' ''Consistent look and feel:'' The UI framework shall support a consistent look and feel between different interfaces and applications. Consistent colours, shapes and symbols should be used together with natural language and vocabulary familiar to the end user. When designing for assisted persons specific usability standards for the appropriate focus group shall be applied.
+*'''RC3_TR6''' ''Adequate data presentation:'' The UI framework shall be able to provide adequate data presentation based upon the information received from the user's application (such as the target language).
+*'''RC3_TR7''' ''Short and understandable feedback:'' User interfaces shall provide short and understandable feedback to the user. Whenever possible, actions performed by user shall be reversible.
+*'''RC3_TR8''' ''Predictable and easy to learn UIs:'' User interfaces shall be predictable and easy to learn.
+*'''RC3_TR9''' ''Highly responsive UIs:'' User interfaces shall be highly responsive.
+
+==Design decisions==
+
+Components comprising this building block are meant to be numerous since they represent the set of available plugg-in UI Handlers.
+In scope of universAAL only development of example UI handlers is planned. However later development of more Handlers will enrich the overall offer when deploying the UI Fw in the homes of the end users since they will have a broader range of UI Handlers available to choose from.
+
+A UI Handler is a component which accepts UI Requests coming from the applications and adds the user's input as a payload that goes into UI Responses which are forwarded to the applications. 
+
+<u>Simple UI Handler</u>
+Simple UI Handler is the most basic form of UI handler that acts as a subscriber of the UI Bus and accepts the UI Requests that it can adequately present to the user. In this respect it publishes its capabilities in terms of which specific user impairments and needs it addresses. It additionally uses adaptation parameters coming from the user interaction profile data so that it enriches and personalizes the final outcome according to the user preferences. User interaction preferences are firstly defined by an Assisted Person when initializing the system and later used by Dialog Manager in the sense they are added to the UI Request coming from the application layer toward the presentation layer.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/ui/simple_handler.png|thumb|center|350px|Simple UI Handler concept.]]
+
+<u>Context Aware Handler</u>
+A handler which (additionally in respect to the Simple UI Handler) adapts to the context is called a context aware handler. The means by which this handler gets context information is the context bus. So within its components it needs a context subscriber as well as a set of rules to adapt the configuration of the translator package.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/ui/contex_aware_handler.png|thumb|center|450px|Context aware UI Handler concept.]]
+
+Example UI Handlers that are planned in scope of universAAL are:
+* GUI based UI Handler 
+* Web UI Handler
+* SMS UI Handler
+* Gesture UI Handler
+<!--
+* Android UI Handler
+* Voice UI Handle
+-->
+<!--
+==GUI-based interaction using Java Swing (ui.handler.gui) - obsolete==
+===Black box description===
+This Java Swing based UI Handler is responsible for managing the whole screen layout.
+
+===Bundles===
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''GUI UI Handler''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ui / ui.handler.gui
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.handler.gui/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui ''<svn>''/uaal_ui/trunk/handler.gui]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui/ ''<ci-ui>''/org.universAAL.ui$ui.handler.gui/]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui/javadoc/ ''<ci-ui>''/org.universAAL.ui$ui.handler.gui/javadoc]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui/ ''<maven-release-ui>''/ui.handler.gui]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui/ ''<maven-snapshots-ui>''/ui.handler.gui]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.gui
+|-
+|}
+
+===Requirements===
+
+*'''RC3_TR1''' ''Consistent look and feel''
+*'''RC3_TR6''' ''Adequate data presentation''
+*'''RC3_TR7''' ''Short and understandable feedback''
+*'''RC3_TR8''' ''Predictable and easy to learn UIs''
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+
+* divides layout in 4 areas: top(for title), bottom(for general purpose buttons), main(for controls form) and right(for submit buttons)
+* after receiving the data it manages the screen layout
+* layout properties can be altered via ''.properties'' files
+* 4 types of properties' values are: 
+** None (if properties file does not exist default values are used)
+** General values (define layout properties for all services)
+** Form values (define certain form's layout)
+** Group level values (used by the group of controls based on their depth level within the form)
+
+===Design decisions & specification===
+
+GUI UI Handler is a GUI (Java Swing) based UI Handler that is meant to be used on nodes that control display and are responsible for the interaction with the end (human) user via computer or a TV screen. It manages the complete layout of the screen. The data to be presented to the user is submitted from the underlying services in a common format. Additionally, user input is transformed to the same format in order to be consumed by the services which act as input subscribers. 
+
+===Implementation===
+
+Inherited artefact will be constantly updated according to changes in the middleware and in UIM framework. Apart from that identified drawbacks will be fixed and adequate updates applied.
+
+====Development plan====
+
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+| Setup appropriate (development-, and run-) environment and configure the artifact with initial version of the platform.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+| Perform tests and measure performance.
+Update the artifact's description, documentation and source comments.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+| Identify missing requirements and implement the most urgent ones.
+Complete the documentation for alpha release and check overall integration with the final components.
+Identify and propose missing functionalities and improvements.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+| Look for an easier and more efficient options for configuration and setup.
+Eliminate external TableLayout dependency.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M20
+| Adapt to new container specification.
+Make scrollbars bigger.
+Enhance look and feel for pop-up messages.
+Move config file "formsPrototypes.properties" from OS user's directory to common config directory.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+| Adapt to new version of the platform: new profiling ontology, new data representation and replace  UI Bus instead I/O buses.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+| Continue testing and apply updates and possible bug fixes as needed.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|-
+|}
+
+===Test cases===
+* tests will be done in scope of the preparation for demonstrator
+-->
+
+== GUI-based interaction using Java Swing (ui.handler.gui.swing)==
+
+===Black box description===
+The new GUI UI Handler is a GUI based UI Handler that is meant to be used on nodes that control display and are responsible for the interaction with the end (human) user via computer, a TV screen or even mobile device. 
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''GUI UI Handler Swing''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ui / ui.handler.gui.swing
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.handler.gui.swing/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui.swing ''<svn>''/uaal_ui/trunk/handler.gui.swing]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui.swing/ ''<ci-ui>''/org.universAAL.ui$ui.handler.gui.swing/]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.gui.swing/apidocs/index.html ''<ci-ui>''/site/ui.handler.gui.swing/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui.swing/ ''<maven-release-ui>''/ui.handler.gui.swing]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui.swing/ ''<maven-snapshots-ui>''/ui.handler.gui.swing]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.swing
+|-
+|}
+
+===Requirements===
+*'''RC3_TR1''' ''Consistent look and feel''
+*'''RC3_TR6''' ''Adequate data presentation''
+*'''RC3_TR7''' ''Short and understandable feedback''
+*'''RC3_TR8''' ''Predictable and easy to learn UIs''
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+<u>Default Look and Feel package</u>
+
+*Divides layout in 4 areas: top(for title), bottom(for general purpose buttons), main(for controls form) and right(for submit buttons)
+*After receiving the data it manages the screen layout, and scrolling of bottom, main and right areas.
+*It features a very simple web-like look and feel, based on universAAL webpage colours
+*It features accessible components, so even assisted people with visual limitations can use the handler.
+
+<u>URL resolution</u>
+
+The handler will resolve URLs, remote (like "http://server/file.extension"), absolute local (like "file://full/path/file.extension"), relative local (like "path/file.extension"), relative to resources (no default resources offered, yet), relative resource.server (planed).
+
+<u>Extendible Look and Feel</u>
+
+The handler enables easy [[Implementing_gui.swing_LAF_Packages| implementation of look and feel packages]].
+
+===Design decisions & specification===
+<!--The main difference with the [[Common_UIs#GUI-based_interaction_using_Java_Swing_.28ui.handler.gui.29|"old handler"]] is that it-->This handler is based on an Hierarchical Model View Controller (HMVC) methodology, explained in [http://www.slideshare.net/wths/paper-alejandro-medrano this paper]. This paradigm enables the handler to easily include plugin components such as look and feel packages and/or [[General_Design_Decisions_from_Consolidation_Process#UI_Model| UI Model]] extensions.
+
+This implementation will be useful to later extract a "Meta Handler HMVC" library that will easily enable developers to create handlers with the HMVC approach.
+
+====Configuration====
+The configuration of the handler is mainly done in the .properties file located in configurations/ui.handler.gui.swing folder
+*renderer.properties (or *.property, each .property file will create a handler instance)
+:'''gui.location''': The location of the screen rendering the GUI (default=Unknown).
+:'''queued.forms''': The Class which handles incoming dialogs. It can be either of these three options:
+::''org.universAAL.ui.handler.gui.swing.formManagement.SimpleFormManager'' (default) first come, first serve, only one dialog at a time.
+::''org.universAAL.ui.handler.gui.swing.formManagement.QueuedFormManager'' the next dialog is the one with the most priority (this is handled by DM so this might cause problems).
+::''org.universAAL.ui.handler.gui.swing.formManagement.HierarchicalFromManager'' dialogs are processed one by one, but kept when subdialogs come in so the full hierarchy of dialogs is available.
+::''org.universAAL.ui.handler.gui.swing.formManagement.OverlayFormManager'' subdialogs can be overlayed (rendered without de-rendering the standard dialog).
+:'''LookandFeel.package''': The look and feel package to be used (if not found, defaultLAF package will be used)(default=org.universAAL.ui.handler.gui.swing.defaultLookAndFeel).
+:'''demo.mode''': Configures the Handler in demo Mode, disables Impairment register restrictions (default=true).
+:'''default.user''': if set, the handler automatically logs in for this user, if not (default) user will be asked to provide credentials. The value can either be the userID (ie: saied) that then is automatically extended to a full URI (ie: urn:org.universAAL.aal_space:test_environment#saied) or it can be directly the full URI. 
+:'''ui.handler.gui.swing.bluesteelLAF.windowed''': when using the BlueSteelLAF setting this option to true, will disable fullscreen mode.
+:'''ui.handler.gui.swing.bluesteelLAF.tootip.active''': when using the BlueSteelLAF this option enables/disables tooltip popup.
+:'''ui.handler.gui.swing.bluesteelLAF.tootip.delay''': when using the BlueSteelLAF this option sets the wait in miliseconds before the tooltip is shown.
+*icons/
+: as part of the icon (for Labels) and MediaObjet URLs resolution algorithm, the gui.swing handler will look for files referenced by relative URLs inside this folder.
+*images/
+: same as icons, next in check order.
+*resources/
+: same as images, next in check order.
+
+===Implementation===
+This component will be developed from scratch in universAAL and will build on the experience and identified missing functionalities while testing old GUI UI Handler.
+
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+| Identify drawbacks of the initial ui.handler.gui and propose improvements.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M20
+| Provide initial version of the handler.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+| Advanced version compatible with latest middleware ready.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+| Integration with security.authenticator.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+| Integration with uipreferences profile.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+| Implementation of built-in audio player for audio type MediaObjects.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done for wav files.
+|-
+|}
+<!--| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+| Integration with resource.manager.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | planned
+|- -->
+
+===Test cases===
+* unit tests make sure internal components work as specified
+* integration tests will be provided
+* additionally application developers will test this artifact when writing their UI providers
+* see [http://forge.universaal.org/svn/support/trunk/samples/simple.ui simple.ui] and [http://forge.universaal.org/svn/support/trunk/samples/simple.ui.run simple.ui.run]
+
+==Web-based interaction via browsers (ui.handler.web.html)==
+===Black box description===
+This artefact provides a web interface mainly intended to offer AAL space configuration possibility from outside world. 
+
+Web UI Handler is used for interacting with a system via web interface. it is intended for both elderly, careguivers and managers to access remotely to interface and or configure applications or the AAL space. 
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''universAAL UI HTML5 Web Handler''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ui / ui.handler.web.html
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.handler.web.html/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/ui.handler.web.html ''<svn>''/uaal_ui/trunk/ui.handler.web.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/UI/org.universAAL.ui$ui.handler.web.html/ ''<ci-ui>''/org.universAAL.ui$ui.handler.web.html/]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.web.html/apidocs/index.html ''<ci-ui>''/site/ui.handler.web.html/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.web.html/ ''<maven-release-ui>''/ui.handler.web.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.web.html/ ''<maven-snapshots-ui>''/ui.handler.web.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+|}
+
+===Requirements===
+*'''RC3_TR1''' ''Consistent look and feel''
+*'''RC3_TR6''' ''Adequate data presentation''
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+* converts HTTP requests into UI Responses
+* converts UI Requests into HTML output to be shown in browser
+* caches resources so they can be offered outside.
+
+===Design decisions & specification===
+====Configuration====
+The configuration of the handler is mainly done in the .properties file located in <configurations>/ui.handler.web.html folder (where <configurations> is the configuration folder of the container).
+*html.properties
+:'''css.location''': The location (URL) of the CSS sheet to use. default will be set to a copy of [http://forge.universaal.org/svn/uaal_ui/trunk/ui.handler.web.html/src/main/resources/default.css this file] created if not found in the resources.dir. 
+:: tip: You may also use the default template or edit it to change the look and feel of the html output.
+:'''resources.dir''': The location (URL) of where the cached resources will be copied to. By default this location will be set to <configurations>/ui.handler.web.html/resources/ (where <configurations> is the configuration folder of the container).
+:: tip: set this location to a non-critical folder in the file system (like a partition backed by HDD, instead of a SSD) or a temp folder (resources will be copied if not found so if the folder is empty or does not exists it will create a new cache).
+:'''service.relURL''': This is the suffix to use when accessing the servlet, must start with "/". Default "/universAAL"
+:'''session.timeout''': The time elapsed, in milliseconds, to consider the session finished. default is 300000 (5 minutes)
+:: tip: do not set a very long timeout or the session will be kept alive causing security issues, but do not set it too short or the user may need to log in each time.
+
+===Implementation===
+This component has been developed from scratch in universAAL and will build on the experience of developing the ui.handler.gui.swing adapted to the http particularities.
+
+The handler is accessible by entering <protocol>://<ip>:<port>/<service.relURL> in any browser (best results with chromium browser).
+
+*The <ip> and <port> are determined by the configuration used by servlet container (Jetty through the ri.servicegateway library). The <ip> may also be mapped to a dns, read the [http://forge.universaal.org/wiki/rinterop:Remote_Administration#Exporting_Features_Remotely Exporting Features guideline]. 
+*<protocol> by default is http, but the Jetty configuration also allows secure http protocol (https), recommended for external usage.
+*<service.relURL> is set as a configuration parameter, by default is "universAAL".
+
+to configure Jetty make sure you read how to configure your specific version of this component for the specific container, but generaly:
+*In Apache Felix this means editing the system properties (..runner/felix/system.properties) with parameter org.osgi.service.http.port.
+*In Apache Karaf this means editing the Jetty.xml file (in etc/ folder) the tag for jetty.port.
+<!--
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | 
+| 
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+|}
+
+
+===Test cases===
+-->
+==SMS handler (ui.handler.sms)==
+
+===Black box description===
+Handles abstract UI presentation coming from the applications and presents it to the user in form of SMS (Short Message Service) message.
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''SMS UI Handler''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ui / ui.handler.sms
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.handler.sms/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.sms ''<svn>''/uaal_ui/trunk/handler.sms]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.sms/ ''<ci-ui>''/org.universAAL.ui$ui.handler.sms/]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.sms/apidocs/index.html ''<ci-ui>''/site/ui.handler.sms/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.sms/ ''<maven-release-ui>''/ui.handler.sms]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.sms/ ''<maven-snapshots-ui>''/ui.handler.sms]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.sms
+|-
+|}
+
+===Requirements===
+*'''RC3_TR6''' ''Adequate data presentation''
+
+===Features===
+Handles dialogs containing sms message and a number to send this message to and forwards it via designated SMS Gateway server to the receiver's mobile phone.
+This UI handler is somewhat specific in sense that it is not full-scale UI Handler (it does not have the capability to render all abstract representations of the UI data model). 
+It uses bulksms server to forward SMS messages internationaly.
+Note: current implementation uses trial account of bulksms which allows sending of only 5 sms messages per account
+(see here prices for buying more credits: http://bulksms.vsms.net/w/pricing.htm). For testing purposes simply create new trial account when free sms messages are depleted.
+
+Check credits by logging in here http://bulksms.vsms.net/
+Account info is read from the external configuration file in configurations/ui.handler.sms (apart from the SVN of this artefact those configuration files can, similarly as for other important platform components, be found in support SVN: http://forge.universaal.org/svn/support/trunk/samples/Runner-Folder-TEMPLATE/runner/configurations/ui.handler.sms
+
+Default account info is following:
+user=uAAL
+pass=universaal
+
+All that is needed for sending sms (apart from including SMS Handler bundle in the launch configuration with working account for bulksms and working internet connection) is including following code (taken from http://forge.universaal.org/svn/support/trunk/samples/ui.handler.sms.tester) into your application:
+
+<pre>
+//create dialog to send to SMS handler
+Form f = Form.newDialog((String) null, (Resource) null);
+new SimpleOutput(f.getIOControls(), null, null, mobileNumber);
+new SimpleOutput(f.getIOControls(), null, null, sms);
+
+//create UIRequest
+UIRequest uiRequest = new UIRequest(new User(userURI), f,null, Locale.ENGLISH, PrivacyLevel.insensible);
+
+// set modality (in general this is not done in applications but in DM but since SMS
+// handler this "recommendation" from the application will not be changed by the DM)
+uiRequest.setPresentationModality(Modality.sms);
+
+//send UIRequest to the UI Bus
+sendUIRequest(uiRequest);
+</pre>
+
+===Design decisions & specification===
+Since SMS is also one of the identified I/O channels for delivering information to the end user it is a responsibility of this expert group to address it.
+
+===Implementation===
+
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+| Implement 1st version of this artefact
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+| Apply possible updates if needed.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|-
+|}
+
+===Test cases===
+* Example how to use this handler (how to make appropriate UI Reqests meant for sms handler) can be found in '''ui.handler.sms.tester''' artefact (under samples folder in SVN)
+SVN Address: http://forge.universaal.org/svn/support/trunk/samples/ui.handler.sms.tester
+* above mentioned special artefact is used for testing
+
+==GUI-based interaction for Android (ui.handler.android)==
+===Black box description===
+This artifacts will provide UI Handler implementation for Android.
+
+===Bundles===
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Android UI Handler''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ui / ui.handler.android
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/android/trunk/handler.android''<svn>''/android/trunk/ui.handler.android]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+|}
+
+===Requirements===
+*'''RC3_TR1''' ''Consistent look and feel''
+*'''RC3_TR6''' ''Adequate data presentation''
+
+===Features===
+Render abstract UI representation in Android environment.
+
+<!--===Design decisions & specification===
+-->
+===Implementation===
+
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+| 1st OSGi based version available.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+| Version adapted to the newest (1.1.0) release of the runtime platform available.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+| Provide Android native version when middleware is transfered to Android.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | not started
+|-
+|}
+
+===Test cases===
+* testing planned with different application that need Android based handler
+
+==Pure gesture-based interaction using Kinect (ui.kinect.adapter and ui.kinect.adapter.instance)==
+===Black box description===
+Kinect adapter supports gesture based interaction with the system. It receives messages via TCP socket and translates them to universAAL events.
+
+===Bundles===
+
+{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="3" | Artefacts: ''ui.kinect.adapter and ui.kinect.adapter.instance''
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+| org.universAAL.ui / ui.kinect.adapter<br>org.universAAL.ui / ui.kinect.adapter.instance
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.kinect.adapter/x.y.0/composite<br>scan-composite:mvn:org.universAAL.ui/ui.kinect.adapter.instance/x.y.0/composite
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/ui.kinect.adapter ''<svn>''/uaal_ui/trunk/ui.kinect.adapter]<br>[http://forge.universaal.org/svn/uaal_ui/trunk/ui.kinect.adapter.instance ''<svn>''/uaal_ui/trunk/ui.kinect.adapter.instance]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.kinect.adapter/ ''<ci-ui>''/org.universAAL.ui$ui.kinect.adapter/]<br>[http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.kinect.adapter.instance/ ''<ci-ui>''/org.universAAL.ui$ui.kinect.adapter.instance/]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.kinect.adapter/apidocs/index.html ''<ci-ui>''/site/ui.kinect.adapter/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/ui/site/ui.kinect.adapter.instance/apidocs/index.html ''<ci-ui>''/site/ui.kinect.adapter.instance/apidocs/index.html]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.kinect.adapter/ ''<maven-release-ui>''/ui.kinect.adapter]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.kinect.adapter.instance/ ''<maven-release-ui>''/ui.kinect.adapter.instance]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.kinect.adapter/ ''<maven-snapshots-ui>''/ui.kinect.adapter]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.kinect.adapter.instance/ ''<maven-snapshots-ui>''/ui.kinect.adapter.instance]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ui.kinect.adapter<br>Enterprise Architect: 10- Context View/WP2 subsection/ui.kinect.adapter.instance
+|-
+|}
+
+===Requirements===
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+* ui.kinect.adapter acts as a library while ui.kinect.adapter.instance shows how to instantiate the adapter. It fills in the TCPServer socket where the adapter listens for the messages and decides how to connect the gestures with universAAL buses.
+
+===Design decisions & specification===
+Following figure shows the overview of the adapter. 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/ui/adapter1.png|550px|center]]
+
+Green objects are part of the adapter. Red objects are universAAL specific. Blue objects are either .Net or general objects like sockets.
+
+First a TCP connection is accepted by a TCP Server which gives the resulting Socket to a Worker for IO communication. In our case, UTF-8 encoded String Lines are transmitted over the Socket. The worker then forwards the message to a message parser, which parses the message into Objects, which are forwarded to a Broker. The Broker analyses the message like a network router, and forwards it to the right recipient which could be a ServiceCaller or ContextPublisher. In the end, the ServiceCaller or the ContextPublisher creates the universAAL specific objects from the received message and makes a call to the universAAL middleware.
+
+===Implementation===
+Current implementation forwards gestures defined in ont.handgestures ontology (from http://forge.universaal.org/wiki/ontologies:Home) to the context bus. Context Publisher publishes different Context Events so that another instance can subscribe to this events and do whatever upon receiving the event (e.g. to call some service etc.)
+
+Class diagram of ui.kinect.adapter:
+[[https://raw.githubusercontent.com/wiki/universAAL/ui/classd.png|550px|center]]
+
+* The AbstractService and AbstractContext classes wrap the universAAL specific classes. Their purpose is to create the universAAL specific objects from the arguments received from the network. 
+* QueryService and RequestService just implement some functions of AbstractService to reduce code duplication.
+* IServiceCall and IContextPublish are the interfaces for those classes which are ServiceCallers and Context publisher and make ServiceCalls or ContextPublishes using AbstractServices and AbstractContext objects.
+* IContextCallback is an interface for the non universAAL context receivers, which receive objects instead of ContextEvents.
+* The TCPServer, Worker and Message parser classes manage network communication and forward the received objects to an IMessageBroker implementation. The DefaultBroker implementation has a HashMap for finding the right AbstractService or AbstractContext.
+
+====Development plan====
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+| Functional requirements defined and specification provided.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M34
+| Implementation ready.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|-
+|}
+
+===Test cases===
+*integration tests will be provided
+
+===Installation and setup instructions===
+# Download programs needed for Kinect (available from SVN: [http://forge.universaal.org/svn/uaal_ui/kinectPrerequisites ''<svn>''/uaal_ui/kinectPrerequisites] )
+# Install programs in following order:
+  * Open NI
+  * Sensor Kinect Driver
+  * Nite
+  * Kinect SDK
+  * Kinect Developer Toolkit
+# Maven install your components (be sure that ont.handgestures and ui.kinect.adapter are in your maven repository)
+# Run your (adapted?) ui.kinect.adapter.instance
+# Run KinectDtw (KinectDtw is the .Net framework for Kinect gesture recognition. It connects to the adapter via TCP.)
+* Open the \Instances\KinectDtw\trunk\DTWGestureRecognition.sln in Visual Studio
+or
+* Run: \Instances\KinectDtw\trunk\DTWGestureRecognition\bin\Release\DTWGestureRecognition.exe
+
+You may want to check the configuration in ui.kinect.instance (org.universAAL.kinect.adapter.osgi/Activator.java)
+and KinectDtw (Manager.cs)
+
+By default ui.kinect.instance listens on port localhost:11111 and KinectDtw connects to it.
+
+Be sure that:
+* At all times only one coordinator is allowed.
+org.universAAL.middleware.peer.is_coordinator=true
+
+* For distributed setup on different machines the following lines should be commented like this:
+#cyberdomo.ssdp.mx=5
+#cyberdomo.ssdp.buffersize=2048
+#cyberdomo.ssdp.port=13531
+
+* The following line identifies the space, so make sure to have it exactly the same in every runner
+org.universAAL.middleware.peer.member_of=urn:org.universAAL.aal_space:test_environment
+
+* Make sure UPNP is enabled
+
+* Make sure firewall allows the connection.
+
+* Check the IP/Port on TCP clients, and TCP Servers
+<!--
+==VoiceGesture-based interaction ==
+===Black box description===
+
+This UI Handler offers possibility to interact with the system via voice. 
+
+===Bundles===
+
+===Requirements===
+*'''RC3_TR6''' ''Adequate data presentation''
+*'''RC3_TR8''' ''Predictable and easy to learn UIs''
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+* receives voice events coming from speech recognition engine
+* can operate in VoiceOnly, GUIOnly and Mixed mode
+* can be available as executable (proper licence will be provided)
+
+===Design decisions & specification===
+
+===Implementation===
+* will be provided as binary files only
+* AV ontology and streaming, multiplexing services, live streams -> will be made available as source code
+
+====Development plan====
+
+{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+| Solve licensing issues.
+Binary files provided.
+| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|-
+|}
+
+===Test cases===
+* integration tests will be done
+-->
+
+== Chapters ==
+
+*[[Home|1 - Introduction to the User Interaction management Expert Group]]
+*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
+*[[UI Framework|3 - The universAAL UI Framework]] 
+*[[Common UIs|4 - Example UI Handlers in universAAL]]
