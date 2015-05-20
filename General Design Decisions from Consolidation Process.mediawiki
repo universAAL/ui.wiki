@@ -57,7 +57,7 @@ The elements of a UI model as understood by the UIM expert group are:
 * possibly also languages and models for the exchange of data between UI handlers and device drivers (<u>postponed to the next iterations</u>; however, the specifications of the [http://www.w3.org/2002/mmi/ W3C Multimodal Interaction Activity], such as [http://www.w3.org/TR/emma/ EMMA], seem to be highly relevant here).
 As mentioned in the last bullet in the previous section, there are several approaches for defining a language and model for describing user interfaces. The UIM expert group must examine them and choose a solution that can build on top of the provisions by the other universAAL expert groups that deliver the more basic models, i.e. the Middleware, Security, Service Infrastructure, and Context Management expert groups.
 
-All the design decisions here are in the scope of the abstract building block [[UI_Framework#Refinement_in_terms_of_software_artefacts|UI Manager]] and hence will be discusssed in [[UI_Framework|Chapter 3]].
+All the design decisions here are in the scope of the abstract building block [[UI Framework#Refinement in terms of software artefacts|UI Manager]] and hence will be discusssed in [[UI Framework|Chapter 3]].
 
 === Adaptation ===
 One of the main incentives which help motivating older people to use technology is to provide them with simple, intuitive and easy-to-use interface [[#Footnotes|<sup>&#91;2&#93;</sup>]]
@@ -314,7 +314,7 @@ According to the design decisions and the analysis of the input projects, it was
 |- valign="top"
 |[1]||What the universAAL expert group [http://forge.universaal.org/gf/project/lddi LDDI] does for binding non-universAAL-aware special-purpose devices is basically following a similar logic, namely using Embedded Bindings or Legacy Drivers for providing wrappers that interact at the abstraction level defined by universAAL. The other way around, developers of universAAL-aware drivers for binding input and output channels are expected to follow the LDDI specifications, especially
 * the provided design pattern with the access, abstraction, and integration layers, as well as
-* the recommendation about unifying the representation of equivalent domains in the abstraction layer independently from the concrete representations put forward by the legacy drivers (the fourth part of the UI Model enumerated [[#UI_Model|here]] is a step towards providing such unifying representations).
+* the recommendation about unifying the representation of equivalent domains in the abstraction layer independently from the concrete representations put forward by the legacy drivers (the fourth part of the UI Model enumerated [[#UI Model|here]] is a step towards providing such unifying representations).
 |- valign="top"
 |[2]||M. Obrist, R. Bernhaupt, M. Tscheligi, Interactive TV for the home: An ethnographic study on users' requirements and experiences, International Journal on Human-Computer Interaction 24 (2), 2008, 174-196.
 |- valign="top"

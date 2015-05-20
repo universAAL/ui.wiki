@@ -216,10 +216,10 @@ The handler will resolve URLs, remote (like "http://server/file.extension"), abs
 
 <u>Extendible Look and Feel</u>
 
-The handler enables easy [[Implementing_gui.swing_LAF_Packages| implementation of look and feel packages]].
+The handler enables easy [[Implementing gui.swing LAF Packages| implementation of look and feel packages]].
 
 ===Design decisions & specification===
-<!--The main difference with the [[Common_UIs#GUI-based_interaction_using_Java_Swing_.28ui.handler.gui.29|"old handler"]] is that it-->This handler is based on an Hierarchical Model View Controller (HMVC) methodology, explained in [http://www.slideshare.net/wths/paper-alejandro-medrano this paper]. This paradigm enables the handler to easily include plugin components such as look and feel packages and/or [[General_Design_Decisions_from_Consolidation_Process#UI_Model| UI Model]] extensions.
+<!--The main difference with the [[Common UIs#GUI-based interaction using Java Swing .28ui.handler.gui.29|"old handler"]] is that it-->This handler is based on an Hierarchical Model View Controller (HMVC) methodology, explained in [http://www.slideshare.net/wths/paper-alejandro-medrano this paper]. This paradigm enables the handler to easily include plugin components such as look and feel packages and/or [[General Design Decisions from Consolidation Process#UI Model| UI Model]] extensions.
 
 This implementation will be useful to later extract a "Meta Handler HMVC" library that will easily enable developers to create handlers with the HMVC approach.
 
