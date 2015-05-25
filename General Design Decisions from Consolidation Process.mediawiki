@@ -1,4 +1,4 @@
-<span style="font-size: small"> [[Home|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] ['''2'''] [[UI Framework|3]] [[Common UIs|4]] | </span> <span style="font-size: small"> [[UI Framework|next >>]] </span> <p align="right">[{{fullurl:UIwiki|action=pdfbook}} Download UIM wiki pages as a PDF book]</p> 
+<span style="font-size: small"> [[Home|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] ['''2'''] [[UI Framework|3]] [[Common UIs|4]] | </span> <span style="font-size: small"> [[UI Framework|next >>]] </span>  
 
 
 <font size="6">General Design Decisions from Consolidation Process</font>

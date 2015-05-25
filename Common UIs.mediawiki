@@ -1,4 +1,4 @@
-<span style="font-size: small"> [[UI Framework|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] [[General Design Decisions from Consolidation Process|2]] [[UI Framework|3]]  ['''4'''] | </span> <span style="font-size: small"> next >></span>  <p align="right">[{{fullurl:UIwiki|action=pdfbook}} Download UIM wiki pages as a PDF book]</p> 
+<span style="font-size: small"> [[UI Framework|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] [[General Design Decisions from Consolidation Process|2]] [[UI Framework|3]]  ['''4'''] | </span> <span style="font-size: small"> next >></span>   
 
 <font size="6">Example UI Handlers in universAAL</font>
 

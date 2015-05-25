@@ -1,4 +1,4 @@
-<span style="font-size: small"> [[General Design Decisions from Consolidation Process|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] [[General Design Decisions from Consolidation Process|2]] ['''3'''] [[Common UIs|4]] | </span> <span style="font-size: small"> [[Common UIs|next >>]] </span> <p align="right">[{{fullurl:UIwiki|action=pdfbook}} Download UIM wiki pages as a PDF book]</p> 
+<span style="font-size: small"> [[General Design Decisions from Consolidation Process|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] [[General Design Decisions from Consolidation Process|2]] ['''3'''] [[Common UIs|4]] | </span> <span style="font-size: small"> [[Common UIs|next >>]] </span>  
 
 <font size="6">The universAAL UI Framework</font>
 

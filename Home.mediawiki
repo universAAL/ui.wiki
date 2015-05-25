@@ -1,6 +1,6 @@
 <span style="font-size: small"> [[Home|<< prev]] </span> <span style="font-size: medium"> | ['''1'''] [[General Design Decisions from Consolidation Process|2]] [[UI Framework|3]] [[Common UIs|4]] | </span> <span style="font-size: small"> [[General Design Decisions from Consolidation Process|next >>]] </span> 
 
-<p align="right"> [{{fullurl:UIwiki|action=pdfbook}} Download UIM wiki pages as a PDF book]</p> 
+ 
 
 
 <font size="6">Introduction to the User Interaction Management Expert Group </font>
