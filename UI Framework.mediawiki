@@ -116,34 +116,34 @@ UI bus enables communication between applications (residing in application layer
 It takes the adaption parameters from the Dialog Manager and finds the UI Handler that is most suitable to process a certain UI request. 
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''UI Bus''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.middleware / mw.bus.ui {.core/.osgi}
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.middleware/mw.bus.ui.osgi/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.ui.core/ ''<svn>''/middleware/trunk/middleware.core/mw.bus.ui.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.ui.osgi/ ''<svn>''/middleware/trunk/middleware.osgi/mw.bus.ui.osgi]
+|  SVN Address
+| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.ui.core/ ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.bus.ui.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.ui.osgi/ ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.bus.ui.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.ui.core/ ''<ci-middleware>''/org.universAAL.middleware$mw.bus.ui.core/]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.ui.osgi/ ''<ci-middleware>''/org.universAAL.middleware$mw.bus.ui.osgi/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.ui.core/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.ui.core/]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.ui.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.ui.osgi/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.ui.core/apidocs/index.html ''<ci-middleware>''/site/middleware.core/mw.bus.ui.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.ui.osgi/apidocs/index.html ''<ci-middleware>''/site/middleware.osgi/mw.bus.ui.osgi/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.ui.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.bus.ui.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.ui.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.bus.ui.osgi/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.ui.core/ ''<maven-release-middleware>''/mw.bus.ui.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.ui.osgi/ ''<maven-release-middleware>''/mw.bus.ui.osgi]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.ui.core/ ''&lt;maven-release-middleware&gt;''/mw.bus.ui.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.ui.osgi/ ''&lt;maven-release-middleware&gt;''/mw.bus.ui.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.ui.core/ ''<maven-snapshots-middleware>''/mw.bus.ui.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.ui.osgi/ ''<maven-snapshots-middleware>''/mw.bus.ui.osgi]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.ui.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.ui.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.ui.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.ui.osgi]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/mw.bus.ui
 |-
 |}
@@ -193,42 +193,42 @@ After the Input and output buses of PERSONA where merged into the UI bus, there 
 
 ====Development plan====
 
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Install and configure the artifact with the available platform for uaal.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Identify missing requirements and implement the most urgent ones.
 Complete the documentation for alpha release and check overall integration with the final components.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M20
+|  M20
 | Adapt to new container specification. 
 Upgrade the specification in all aspects including the dialog package and the protocols. 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M24
+|  M24
 | Replace I/O buses with the UI Bus.
 Update overall javadoc.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Adapt to new data representation and profiling ontology.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M28
+|  M28
 | Finalize the provision of adaptation parameters, such as the concrete rules for determining the modality, the necessity to use private I/O channels resp. the freedom to use public I/O channels, etc.
 Investigate security-enhanced matchmaking, support for redundant dialog manager and addition of new features like “apply” and “overlay” protocols.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 
@@ -255,34 +255,34 @@ When adding adaptation parameters to the UIRequests (arriving from the UICallers
 
 ===Bundles===
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Dialog Manger''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ui / ui.dm
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ui/ui.dm/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/dm ''<svn>''/uaal_ui/trunk/dm]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/dm ''&lt;svn&gt;''/uaal_ui/trunk/dm]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.dm/ ''<ci-ui>''/org.universAAL.ui$ui.dm/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.dm/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.dm/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/ui/site/ui.dm/apidocs/index.html ''<ci-ui>''/site/ui.dm/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.dm/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.dm/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.dm/ ''<maven-release-ui>''/ui.dm]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.dm/ ''&lt;maven-release-ui&gt;''/ui.dm]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.dm/ ''<maven-snapshots-ui>''/ui.dm]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.dm/ ''&lt;maven-snapshots-ui&gt;''/ui.dm]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/ui.dm
 |-
 |}
@@ -334,46 +334,46 @@ This OSGi bundle realizes the PERSONA Dialog Manager that is mainly (1) represen
 
 ====Development plan====
 
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Install and configure the artifact with the available platform for universAAL.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Identify missing requirements and implement the most urgent ones. 
 Complete the documentation for alpha release and check overall integration with the final components.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M16
+|  M16
 | Fix hierarchical menus.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M20
+|  M20
 | Adapt to new container specification.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Adapt to new data representation and profiling ontology.
 Implement and apply 1st version of the ui preferences ontology.
 Update javadoc.
 Apply replacement of I/O buses to new UI bus.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+|  M27
 | Provide advanced ui preferences ontology.
 Replace direct MySQL connection (with Jena converter) with calling of the CHE component for providing adaptation parameters.
 Test new implementation and if there are no major drawbacks make the replacement permanent.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M29
+|  M29
 | finish the implementation of the upgraded specification.
 See if system reactivity could be moved to SIEG group in the future.
 Consider (reassess and depending on the priority proceeded with implementation):<br>
@@ -385,7 +385,7 @@ e)  possible additional "standard dialogs" beyond suspending running dialogs & r
 f)  possibility for proactively initiating dialogs that fit to a current situation, e.g. "service chaining"<br>
 g)  different ordering of menus according to frequency of use or situational conditions<br>
 h)  storing (part of) user interaction history<br>
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
 |}
 
@@ -401,34 +401,34 @@ The Resource Manager provides Resources for UI Handlers to use. Resources are re
 Please note that there are currently two versions available with one going to be deprecated and replaced by the other. The description below is mostly for version 1 and will be updated soon.-->
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Resource Manager''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | <!--Version 1:--> org.universAAL.ui / ui.resource.server<!--<br>Version 2:<br>org.universAAL.ui / ui.resource.manager<br>org.universAAL.ui / ui.resource.manager.client-->
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | <!--Version 1:--> scan-composite:mvn:org.universAAL.ui/ui.resource.server/x.y.0/composite<!--<br>Version 2:<br>scan-composite:mvn:org.universAAL.ui/ui.resource.manager/x.y.0/composite<br>scan-composite:mvn:org.universAAL.ui/ui.resource.manager.client/x.y.0/composite-->
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| <!--Version 1: -->[http://forge.universaal.org/svn/uaal_ui/trunk/resource.server''<svn>''/uaal_ui/trunk/resource.server]
+|  SVN Address
+| <!--Version 1: -->[http://forge.universaal.org/svn/uaal_ui/trunk/resource.server''&lt;svn&gt;''/uaal_ui/trunk/resource.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| <!--Version 1: -->[http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.resource.server/ ''<ci-ui>''/org.universAAL.ui$ui.resource.server/]
+|  Continuous Integration
+| <!--Version 1: -->[http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.resource.server/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.resource.server/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| <!--Version 1: -->[http://depot.universaal.org/hudson/job/ui/site/ui.resource.server/apidocs/index.html ''<ci-ui>''/site/ui.resource.server/apidocs/index.html]
+|  Javadoc
+| <!--Version 1: -->[http://depot.universaal.org/hudson/job/ui/site/ui.resource.server/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.resource.server/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| <!--Version 1: -->[http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.resource.server/ ''<maven-release-ui>''/ui.resource.server]
+|  Maven Release Repository
+| <!--Version 1: -->[http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.resource.server/ ''&lt;maven-release-ui&gt;''/ui.resource.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| <!--Version 1: -->[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.resource.server/ ''<maven-snapshots-ui>''/ui.resource.server]
+|  Maven Snapshot Repository
+| <!--Version 1: -->[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.resource.server/ ''&lt;maven-snapshots-ui&gt;''/ui.resource.server]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/ui.resource.server
 |-
 |}
@@ -485,19 +485,19 @@ The IP and port number are determined by the configuration used by servlet conta
 * In Apache Karaf this means editing the Jetty.xml file (in etc/ folder) the tag for ''jetty.port''.
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M28
+|  M28
 | Finish specification and implementation.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |}
 <!--|-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+|  M33
 | Continue testing and apply updates and possible bug fixes as needed.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |- -->
 
 ===Test cases===

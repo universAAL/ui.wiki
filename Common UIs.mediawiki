@@ -50,34 +50,34 @@ This Java Swing based UI Handler is responsible for managing the whole screen la
 
 ===Bundles===
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''GUI UI Handler''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ui / ui.handler.gui
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ui/ui.handler.gui/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui ''<svn>''/uaal_ui/trunk/handler.gui]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui ''&lt;svn&gt;''/uaal_ui/trunk/handler.gui]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui/ ''<ci-ui>''/org.universAAL.ui$ui.handler.gui/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.gui/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui/javadoc/ ''<ci-ui>''/org.universAAL.ui$ui.handler.gui/javadoc]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui/javadoc/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.gui/javadoc]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui/ ''<maven-release-ui>''/ui.handler.gui]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui/ ''&lt;maven-release-ui&gt;''/ui.handler.gui]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui/ ''<maven-snapshots-ui>''/ui.handler.gui]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui/ ''&lt;maven-snapshots-ui&gt;''/ui.handler.gui]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.gui
 |-
 |}
@@ -111,45 +111,45 @@ Inherited artefact will be constantly updated according to changes in the middle
 
 ====Development plan====
 
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M12
+|  M12
 | Setup appropriate (development-, and run-) environment and configure the artifact with initial version of the platform.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M13
+|  M13
 | Perform tests and measure performance.
 Update the artifact's description, documentation and source comments.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M15
+|  M15
 | Identify missing requirements and implement the most urgent ones.
 Complete the documentation for alpha release and check overall integration with the final components.
 Identify and propose missing functionalities and improvements.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+|  M18
 | Look for an easier and more efficient options for configuration and setup.
 Eliminate external TableLayout dependency.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M20
+|  M20
 | Adapt to new container specification.
 Make scrollbars bigger.
 Enhance look and feel for pop-up messages.
 Move config file "formsPrototypes.properties" from OS user's directory to common config directory.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Adapt to new version of the platform: new profiling ontology, new data representation and replace  UI Bus instead I/O buses.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+|  M33
 | Continue testing and apply updates and possible bug fixes as needed.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
 |}
 
@@ -163,34 +163,34 @@ Move config file "formsPrototypes.properties" from OS user's directory to common
 The new GUI UI Handler is a GUI based UI Handler that is meant to be used on nodes that control display and are responsible for the interaction with the end (human) user via computer, a TV screen or even mobile device. 
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''GUI UI Handler Swing''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ui / ui.handler.gui.swing
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ui/ui.handler.gui.swing/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui.swing ''<svn>''/uaal_ui/trunk/handler.gui.swing]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui.swing ''&lt;svn&gt;''/uaal_ui/trunk/handler.gui.swing]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui.swing/ ''<ci-ui>''/org.universAAL.ui$ui.handler.gui.swing/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui.swing/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.gui.swing/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.gui.swing/apidocs/index.html ''<ci-ui>''/site/ui.handler.gui.swing/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.gui.swing/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.handler.gui.swing/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui.swing/ ''<maven-release-ui>''/ui.handler.gui.swing]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui.swing/ ''&lt;maven-release-ui&gt;''/ui.handler.gui.swing]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui.swing/ ''<maven-snapshots-ui>''/ui.handler.gui.swing]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui.swing/ ''&lt;maven-snapshots-ui&gt;''/ui.handler.gui.swing]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.swing
 |-
 |}
@@ -249,39 +249,39 @@ The configuration of the handler is mainly done in the .properties file located 
 This component will be developed from scratch in universAAL and will build on the experience and identified missing functionalities while testing old GUI UI Handler.
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+|  M18
 | Identify drawbacks of the initial ui.handler.gui and propose improvements.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M20
+|  M20
 | Provide initial version of the handler.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Advanced version compatible with latest middleware ready.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+|  M36
 | Integration with security.authenticator.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+|  M36
 | Integration with uipreferences profile.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+|  M36
 | Implementation of built-in audio player for audio type MediaObjects.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done for wav files.
+|  done for wav files.
 |-
 |}
-<!--| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M36
+<!--|  M36
 | Integration with resource.manager.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | planned
+|  planned
 |- -->
 
 ===Test cases===
@@ -297,31 +297,31 @@ This artefact provides a web interface mainly intended to offer AAL space config
 Web UI Handler is used for interacting with a system via web interface. it is intended for both elderly, careguivers and managers to access remotely to interface and or configure applications or the AAL space. 
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''universAAL UI HTML5 Web Handler''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ui / ui.handler.web.html
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ui/ui.handler.web.html/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/ui.handler.web.html ''<svn>''/uaal_ui/trunk/ui.handler.web.html]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/ui.handler.web.html ''&lt;svn&gt;''/uaal_ui/trunk/ui.handler.web.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/UI/org.universAAL.ui$ui.handler.web.html/ ''<ci-ui>''/org.universAAL.ui$ui.handler.web.html/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/UI/org.universAAL.ui$ui.handler.web.html/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.web.html/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.web.html/apidocs/index.html ''<ci-ui>''/site/ui.handler.web.html/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.web.html/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.handler.web.html/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.web.html/ ''<maven-release-ui>''/ui.handler.web.html]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.web.html/ ''&lt;maven-release-ui&gt;''/ui.handler.web.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.web.html/ ''<maven-snapshots-ui>''/ui.handler.web.html]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.web.html/ ''&lt;maven-snapshots-ui&gt;''/ui.handler.web.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
 |}
@@ -362,14 +362,14 @@ to configure Jetty make sure you read how to configure your specific version of 
 *In Apache Karaf this means editing the Jetty.xml file (in etc/ folder) the tag for jetty.port.
 <!--
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | 
+|  
 | 
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 
@@ -382,34 +382,34 @@ to configure Jetty make sure you read how to configure your specific version of 
 Handles abstract UI presentation coming from the applications and presents it to the user in form of SMS (Short Message Service) message.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''SMS UI Handler''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ui / ui.handler.sms
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ui/ui.handler.sms/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.sms ''<svn>''/uaal_ui/trunk/handler.sms]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.sms ''&lt;svn&gt;''/uaal_ui/trunk/handler.sms]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.sms/ ''<ci-ui>''/org.universAAL.ui$ui.handler.sms/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.sms/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.sms/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.sms/apidocs/index.html ''<ci-ui>''/site/ui.handler.sms/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.sms/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.handler.sms/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.sms/ ''<maven-release-ui>''/ui.handler.sms]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.sms/ ''&lt;maven-release-ui&gt;''/ui.handler.sms]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.sms/ ''<maven-snapshots-ui>''/ui.handler.sms]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.sms/ ''&lt;maven-snapshots-ui&gt;''/ui.handler.sms]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.sms
 |-
 |}
@@ -456,18 +456,18 @@ Since SMS is also one of the identified I/O channels for delivering information 
 ===Implementation===
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Implement 1st version of this artefact
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M30
+|  M30
 | Apply possible updates if needed.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
 |}
 
@@ -481,16 +481,16 @@ SVN Address: http://forge.universaal.org/svn/support/trunk/samples/ui.handler.sm
 This artifacts will provide UI Handler implementation for Android.
 
 ===Bundles===
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Android UI Handler''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ui / ui.handler.android
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/android/trunk/handler.android''<svn>''/android/trunk/ui.handler.android]
+|  SVN Address
+| [http://forge.universaal.org/svn/android/trunk/handler.android''&lt;svn&gt;''/android/trunk/ui.handler.android]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
 |}
@@ -507,22 +507,22 @@ Render abstract UI representation in Android environment.
 ===Implementation===
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M18
+|  M18
 | 1st OSGi based version available.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M26
+|  M26
 | Version adapted to the newest (1.1.0) release of the runtime platform available.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+|  M33
 | Provide Android native version when middleware is transfered to Android.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | not started
+|  not started
 |-
 |}
 
@@ -535,34 +535,34 @@ Kinect adapter supports gesture based interaction with the system. It receives m
 
 ===Bundles===
 
-{| class="uaal_artefact_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" colspan="3" | Artefacts: ''ui.kinect.adapter and ui.kinect.adapter.instance''
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven artefact
+|  Maven artefact
 | org.universAAL.ui / ui.kinect.adapter<br>org.universAAL.ui / ui.kinect.adapter.instance
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | OSGi Composite bundle
+|  OSGi Composite bundle
 | scan-composite:mvn:org.universAAL.ui/ui.kinect.adapter/x.y.0/composite<br>scan-composite:mvn:org.universAAL.ui/ui.kinect.adapter.instance/x.y.0/composite
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/ui.kinect.adapter ''<svn>''/uaal_ui/trunk/ui.kinect.adapter]<br>[http://forge.universaal.org/svn/uaal_ui/trunk/ui.kinect.adapter.instance ''<svn>''/uaal_ui/trunk/ui.kinect.adapter.instance]
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/ui.kinect.adapter ''&lt;svn&gt;''/uaal_ui/trunk/ui.kinect.adapter]<br>[http://forge.universaal.org/svn/uaal_ui/trunk/ui.kinect.adapter.instance ''&lt;svn&gt;''/uaal_ui/trunk/ui.kinect.adapter.instance]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.kinect.adapter/ ''<ci-ui>''/org.universAAL.ui$ui.kinect.adapter/]<br>[http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.kinect.adapter.instance/ ''<ci-ui>''/org.universAAL.ui$ui.kinect.adapter.instance/]
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.kinect.adapter/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.kinect.adapter/]<br>[http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.kinect.adapter.instance/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.kinect.adapter.instance/]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| [http://depot.universaal.org/hudson/job/ui/site/ui.kinect.adapter/apidocs/index.html ''<ci-ui>''/site/ui.kinect.adapter/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/ui/site/ui.kinect.adapter.instance/apidocs/index.html ''<ci-ui>''/site/ui.kinect.adapter.instance/apidocs/index.html]
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.kinect.adapter/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.kinect.adapter/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/ui/site/ui.kinect.adapter.instance/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.kinect.adapter.instance/apidocs/index.html]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.kinect.adapter/ ''<maven-release-ui>''/ui.kinect.adapter]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.kinect.adapter.instance/ ''<maven-release-ui>''/ui.kinect.adapter.instance]
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.kinect.adapter/ ''&lt;maven-release-ui&gt;''/ui.kinect.adapter]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.kinect.adapter.instance/ ''&lt;maven-release-ui&gt;''/ui.kinect.adapter.instance]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.kinect.adapter/ ''<maven-snapshots-ui>''/ui.kinect.adapter]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.kinect.adapter.instance/ ''<maven-snapshots-ui>''/ui.kinect.adapter.instance]
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.kinect.adapter/ ''&lt;maven-snapshots-ui&gt;''/ui.kinect.adapter]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.kinect.adapter.instance/ ''&lt;maven-snapshots-ui&gt;''/ui.kinect.adapter.instance]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Reports
+|  Reports
 | [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
 |-
-| class="uaal_artefact_id_card_highlight" bgcolor="#EEEEEE" | Design
+|  Design
 | Enterprise Architect: 10- Context View/WP2 subsection/ui.kinect.adapter<br>Enterprise Architect: 10- Context View/WP2 subsection/ui.kinect.adapter.instance
 |-
 |}
@@ -595,18 +595,18 @@ Class diagram of ui.kinect.adapter:
 * The TCPServer, Worker and Message parser classes manage network communication and forward the received objects to an IMessageBroker implementation. The DefaultBroker implementation has a HashMap for finding the right AbstractService or AbstractContext.
 
 ====Development plan====
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M27
+|  M27
 | Functional requirements defined and specification provided.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M34
+|  M34
 | Implementation ready.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | done
+|  done
 |-
 |}
 
@@ -614,7 +614,7 @@ Class diagram of ui.kinect.adapter:
 *integration tests will be provided
 
 ===Installation and setup instructions===
-# Download programs needed for Kinect (available from SVN: [http://forge.universaal.org/svn/uaal_ui/kinectPrerequisites ''<svn>''/uaal_ui/kinectPrerequisites] )
+# Download programs needed for Kinect (available from SVN: [http://forge.universaal.org/svn/uaal_ui/kinectPrerequisites ''&lt;svn&gt;''/uaal_ui/kinectPrerequisites] )
 # Install programs in following order:
   * Open NI
   * Sensor Kinect Driver
@@ -676,15 +676,15 @@ This UI Handler offers possibility to interact with the system via voice.
 
 ====Development plan====
 
-{| class="uaal_development_plan" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
 ! align="left" bgcolor="#DDDDDD" | Plan
 ! align="left" bgcolor="#DDDDDD" | Description
 ! align="left" bgcolor="#DDDDDD" | Status
 |-
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | M33
+|  M33
 | Solve licensing issues.
 Binary files provided.
-| class="uaal_development_plan_highlight" bgcolor="#EEEEEE" | ongoing
+|  ongoing
 |-
 |}
 
