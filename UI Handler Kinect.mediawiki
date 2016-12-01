@@ -1,0 +1,122 @@
+==Pure gesture-based interaction using Kinect (ui.kinect.adapter and ui.kinect.adapter.instance)==
+===Black box description===
+Kinect adapter supports gesture based interaction with the system. It receives messages via TCP socket and translates them to universAAL events.
+
+===Bundles===
+
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="3" | Artefacts: ''ui.kinect.adapter and ui.kinect.adapter.instance''
+|-
+|  Maven artefact
+| org.universAAL.ui / ui.kinect.adapter<br>org.universAAL.ui / ui.kinect.adapter.instance
+|-
+|  OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.kinect.adapter/x.y.0/composite<br>scan-composite:mvn:org.universAAL.ui/ui.kinect.adapter.instance/x.y.0/composite
+|-
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/ui.kinect.adapter ''&lt;svn&gt;''/uaal_ui/trunk/ui.kinect.adapter]<br>[http://forge.universaal.org/svn/uaal_ui/trunk/ui.kinect.adapter.instance ''&lt;svn&gt;''/uaal_ui/trunk/ui.kinect.adapter.instance]
+|-
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.kinect.adapter/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.kinect.adapter/]<br>[http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.kinect.adapter.instance/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.kinect.adapter.instance/]
+|-
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.kinect.adapter/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.kinect.adapter/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/ui/site/ui.kinect.adapter.instance/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.kinect.adapter.instance/apidocs/index.html]
+|-
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.kinect.adapter/ ''&lt;maven-release-ui&gt;''/ui.kinect.adapter]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.kinect.adapter.instance/ ''&lt;maven-release-ui&gt;''/ui.kinect.adapter.instance]
+|-
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.kinect.adapter/ ''&lt;maven-snapshots-ui&gt;''/ui.kinect.adapter]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.kinect.adapter.instance/ ''&lt;maven-snapshots-ui&gt;''/ui.kinect.adapter.instance]
+|-
+|  Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+|  Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ui.kinect.adapter<br>Enterprise Architect: 10- Context View/WP2 subsection/ui.kinect.adapter.instance
+|-
+|}
+
+===Requirements===
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+* ui.kinect.adapter acts as a library while ui.kinect.adapter.instance shows how to instantiate the adapter. It fills in the TCPServer socket where the adapter listens for the messages and decides how to connect the gestures with universAAL buses.
+
+===Design decisions & specification===
+Following figure shows the overview of the adapter. 
+
+[[https://raw.githubusercontent.com/wiki/universAAL/ui/adapter1.png|550px|center]]
+
+Green objects are part of the adapter. Red objects are universAAL specific. Blue objects are either .Net or general objects like sockets.
+
+First a TCP connection is accepted by a TCP Server which gives the resulting Socket to a Worker for IO communication. In our case, UTF-8 encoded String Lines are transmitted over the Socket. The worker then forwards the message to a message parser, which parses the message into Objects, which are forwarded to a Broker. The Broker analyses the message like a network router, and forwards it to the right recipient which could be a ServiceCaller or ContextPublisher. In the end, the ServiceCaller or the ContextPublisher creates the universAAL specific objects from the received message and makes a call to the universAAL middleware.
+
+===Implementation===
+Current implementation forwards gestures defined in ont.handgestures ontology (from http://forge.universaal.org/wiki/ontologies:Home) to the context bus. Context Publisher publishes different Context Events so that another instance can subscribe to this events and do whatever upon receiving the event (e.g. to call some service etc.)
+
+Class diagram of ui.kinect.adapter:
+[[https://raw.githubusercontent.com/wiki/universAAL/ui/classd.png|550px|center]]
+
+* The AbstractService and AbstractContext classes wrap the universAAL specific classes. Their purpose is to create the universAAL specific objects from the arguments received from the network. 
+* QueryService and RequestService just implement some functions of AbstractService to reduce code duplication.
+* IServiceCall and IContextPublish are the interfaces for those classes which are ServiceCallers and Context publisher and make ServiceCalls or ContextPublishes using AbstractServices and AbstractContext objects.
+* IContextCallback is an interface for the non universAAL context receivers, which receive objects instead of ContextEvents.
+* The TCPServer, Worker and Message parser classes manage network communication and forward the received objects to an IMessageBroker implementation. The DefaultBroker implementation has a HashMap for finding the right AbstractService or AbstractContext.
+
+====Development plan====
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+|  M27
+| Functional requirements defined and specification provided.
+|  done
+|-
+|  M34
+| Implementation ready.
+|  done
+|-
+|}
+
+===Test cases===
+*integration tests will be provided
+
+===Installation and setup instructions===
+# Download programs needed for Kinect (available from SVN: [http://forge.universaal.org/svn/uaal_ui/kinectPrerequisites ''&lt;svn&gt;''/uaal_ui/kinectPrerequisites] )
+# Install programs in following order:
+  * Open NI
+  * Sensor Kinect Driver
+  * Nite
+  * Kinect SDK
+  * Kinect Developer Toolkit
+# Maven install your components (be sure that ont.handgestures and ui.kinect.adapter are in your maven repository)
+# Run your (adapted?) ui.kinect.adapter.instance
+# Run KinectDtw (KinectDtw is the .Net framework for Kinect gesture recognition. It connects to the adapter via TCP.)
+* Open the \Instances\KinectDtw\trunk\DTWGestureRecognition.sln in Visual Studio
+or
+* Run: \Instances\KinectDtw\trunk\DTWGestureRecognition\bin\Release\DTWGestureRecognition.exe
+
+You may want to check the configuration in ui.kinect.instance (org.universAAL.kinect.adapter.osgi/Activator.java)
+and KinectDtw (Manager.cs)
+
+By default ui.kinect.instance listens on port localhost:11111 and KinectDtw connects to it.
+
+Be sure that:
+* At all times only one coordinator is allowed.
+org.universAAL.middleware.peer.is_coordinator=true
+
+* For distributed setup on different machines the following lines should be commented like this:
+#cyberdomo.ssdp.mx=5
+#cyberdomo.ssdp.buffersize=2048
+#cyberdomo.ssdp.port=13531
+
+* The following line identifies the space, so make sure to have it exactly the same in every runner
+org.universAAL.middleware.peer.member_of=urn:org.universAAL.aal_space:test_environment
+
+* Make sure UPNP is enabled
+
+* Make sure firewall allows the connection.
+
+* Check the IP/Port on TCP clients, and TCP Servers
+

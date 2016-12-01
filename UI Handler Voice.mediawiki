@@ -1,0 +1,40 @@
+==VoiceGesture-based interaction ==
+===Black box description===
+
+This UI Handler offers possibility to interact with the system via voice. 
+
+===Bundles===
+
+===Requirements===
+*'''RC3_TR6''' ''Adequate data presentation''
+*'''RC3_TR8''' ''Predictable and easy to learn UIs''
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+* receives voice events coming from speech recognition engine
+* can operate in VoiceOnly, GUIOnly and Mixed mode
+* can be available as executable (proper licence will be provided)
+
+===Design decisions & specification===
+
+===Implementation===
+* will be provided as binary files only
+* AV ontology and streaming, multiplexing services, live streams -> will be made available as source code
+
+====Development plan====
+
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+|  M33
+| Solve licensing issues.
+Binary files provided.
+|  ongoing
+|-
+|}
+
+===Test cases===
+* integration tests will be done
+

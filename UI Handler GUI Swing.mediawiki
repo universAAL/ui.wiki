@@ -1,0 +1,133 @@
+== GUI-based interaction using Java Swing (ui.handler.gui.swing)==
+
+===Black box description===
+The new GUI UI Handler is a GUI based UI Handler that is meant to be used on nodes that control display and are responsible for the interaction with the end (human) user via computer, a TV screen or even mobile device. 
+
+===Bundles===
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''GUI UI Handler Swing''
+|-
+|  Maven artefact
+| org.universAAL.ui / ui.handler.gui.swing
+|-
+|  OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.handler.gui.swing/x.y.0/composite
+|-
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui.swing ''&lt;svn&gt;''/uaal_ui/trunk/handler.gui.swing]
+|-
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui.swing/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.gui.swing/]
+|-
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.gui.swing/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.handler.gui.swing/apidocs/index.html]
+|-
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui.swing/ ''&lt;maven-release-ui&gt;''/ui.handler.gui.swing]
+|-
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui.swing/ ''&lt;maven-snapshots-ui&gt;''/ui.handler.gui.swing]
+|-
+|  Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+|  Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.swing
+|-
+|}
+
+===Requirements===
+*'''RC3_TR1''' ''Consistent look and feel''
+*'''RC3_TR6''' ''Adequate data presentation''
+*'''RC3_TR7''' ''Short and understandable feedback''
+*'''RC3_TR8''' ''Predictable and easy to learn UIs''
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+<u>Default Look and Feel package</u>
+
+*Divides layout in 4 areas: top(for title), bottom(for general purpose buttons), main(for controls form) and right(for submit buttons)
+*After receiving the data it manages the screen layout, and scrolling of bottom, main and right areas.
+*It features a very simple web-like look and feel, based on universAAL webpage colours
+*It features accessible components, so even assisted people with visual limitations can use the handler.
+
+<u>URL resolution</u>
+
+The handler will resolve URLs, remote (like "http://server/file.extension"), absolute local (like "file://full/path/file.extension"), relative local (like "path/file.extension"), relative to resources (no default resources offered, yet), relative resource.server (planed).
+
+<u>Extendible Look and Feel</u>
+
+The handler enables easy [[Implementing gui.swing LAF Packages| implementation of look and feel packages]].
+
+===Design decisions & specification===
+<!--The main difference with the [[Common UIs#GUI-based interaction using Java Swing .28ui.handler.gui.29|"old handler"]] is that it-->This handler is based on an Hierarchical Model View Controller (HMVC) methodology, explained in [http://www.slideshare.net/wths/paper-alejandro-medrano this paper]. This paradigm enables the handler to easily include plugin components such as look and feel packages and/or [[General Design Decisions from Consolidation Process#UI Model| UI Model]] extensions.
+
+This implementation will be useful to later extract a "Meta Handler HMVC" library that will easily enable developers to create handlers with the HMVC approach.
+
+====Configuration====
+The configuration of the handler is mainly done in the .properties file located in configurations/ui.handler.gui.swing folder
+*renderer.properties (or *.property, each .property file will create a handler instance)
+:'''gui.location''': The location of the screen rendering the GUI (default=Unknown).
+:'''queued.forms''': The Class which handles incoming dialogs. It can be either of these three options:
+::''org.universAAL.ui.handler.gui.swing.formManagement.SimpleFormManager'' (default) first come, first serve, only one dialog at a time.
+::''org.universAAL.ui.handler.gui.swing.formManagement.QueuedFormManager'' the next dialog is the one with the most priority (this is handled by DM so this might cause problems).
+::''org.universAAL.ui.handler.gui.swing.formManagement.HierarchicalFromManager'' dialogs are processed one by one, but kept when subdialogs come in so the full hierarchy of dialogs is available.
+::''org.universAAL.ui.handler.gui.swing.formManagement.OverlayFormManager'' subdialogs can be overlayed (rendered without de-rendering the standard dialog).
+:'''LookandFeel.package''': The look and feel package to be used (if not found, defaultLAF package will be used)(default=org.universAAL.ui.handler.gui.swing.defaultLookAndFeel).
+:'''demo.mode''': Configures the Handler in demo Mode, disables Impairment register restrictions (default=true).
+:'''default.user''': if set, the handler automatically logs in for this user, if not (default) user will be asked to provide credentials. The value can either be the userID (ie: saied) that then is automatically extended to a full URI (ie: urn:org.universAAL.aal_space:test_environment#saied) or it can be directly the full URI. 
+:'''ui.handler.gui.swing.bluesteelLAF.windowed''': when using the BlueSteelLAF setting this option to true, will disable fullscreen mode.
+:'''ui.handler.gui.swing.bluesteelLAF.tootip.active''': when using the BlueSteelLAF this option enables/disables tooltip popup.
+:'''ui.handler.gui.swing.bluesteelLAF.tootip.delay''': when using the BlueSteelLAF this option sets the wait in miliseconds before the tooltip is shown.
+*icons/
+: as part of the icon (for Labels) and MediaObjet URLs resolution algorithm, the gui.swing handler will look for files referenced by relative URLs inside this folder.
+*images/
+: same as icons, next in check order.
+*resources/
+: same as images, next in check order.
+
+===Implementation===
+This component will be developed from scratch in universAAL and will build on the experience and identified missing functionalities while testing old GUI UI Handler.
+
+====Development plan====
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+|  M18
+| Identify drawbacks of the initial ui.handler.gui and propose improvements.
+|  done
+|-
+|  M20
+| Provide initial version of the handler.
+|  done
+|-
+|  M26
+| Advanced version compatible with latest middleware ready.
+|  done
+|-
+|  M36
+| Integration with security.authenticator.
+|  done
+|-
+|  M36
+| Integration with uipreferences profile.
+|  done
+|-
+|  M36
+| Implementation of built-in audio player for audio type MediaObjects.
+|  done for wav files.
+|-
+|}
+<!--|  M36
+| Integration with resource.manager.
+|  planned
+|- -->
+
+===Test cases===
+* unit tests make sure internal components work as specified
+* integration tests will be provided
+* additionally application developers will test this artifact when writing their UI providers
+* see [http://forge.universaal.org/svn/support/trunk/samples/simple.ui simple.ui] and [http://forge.universaal.org/svn/support/trunk/samples/simple.ui.run simple.ui.run]
+

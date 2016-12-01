@@ -1,0 +1,112 @@
+==GUI-based interaction using Java Swing (ui.handler.gui) - obsolete==
+===Black box description===
+This Java Swing based UI Handler is responsible for managing the whole screen layout.
+
+===Bundles===
+
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''GUI UI Handler''
+|-
+|  Maven artefact
+| org.universAAL.ui / ui.handler.gui
+|-
+|  OSGi Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.handler.gui/x.y.0/composite
+|-
+|  SVN Address
+| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui ''&lt;svn&gt;''/uaal_ui/trunk/handler.gui]
+|-
+|  Continuous Integration
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.gui/]
+|-
+|  Javadoc
+| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui/javadoc/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.gui/javadoc]
+|-
+|  Maven Release Repository
+| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui/ ''&lt;maven-release-ui&gt;''/ui.handler.gui]
+|-
+|  Maven Snapshot Repository
+| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui/ ''&lt;maven-snapshots-ui&gt;''/ui.handler.gui]
+|-
+|  Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+|  Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.gui
+|-
+|}
+
+===Requirements===
+
+*'''RC3_TR1''' ''Consistent look and feel''
+*'''RC3_TR6''' ''Adequate data presentation''
+*'''RC3_TR7''' ''Short and understandable feedback''
+*'''RC3_TR8''' ''Predictable and easy to learn UIs''
+*'''RC3_TR9''' ''Highly responsive UIs''
+
+===Features===
+
+* divides layout in 4 areas: top(for title), bottom(for general purpose buttons), main(for controls form) and right(for submit buttons)
+* after receiving the data it manages the screen layout
+* layout properties can be altered via ''.properties'' files
+* 4 types of properties' values are: 
+** None (if properties file does not exist default values are used)
+** General values (define layout properties for all services)
+** Form values (define certain form's layout)
+** Group level values (used by the group of controls based on their depth level within the form)
+
+===Design decisions & specification===
+
+GUI UI Handler is a GUI (Java Swing) based UI Handler that is meant to be used on nodes that control display and are responsible for the interaction with the end (human) user via computer or a TV screen. It manages the complete layout of the screen. The data to be presented to the user is submitted from the underlying services in a common format. Additionally, user input is transformed to the same format in order to be consumed by the services which act as input subscribers. 
+
+===Implementation===
+
+Inherited artefact will be constantly updated according to changes in the middleware and in UIM framework. Apart from that identified drawbacks will be fixed and adequate updates applied.
+
+====Development plan====
+
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+|  M12
+| Setup appropriate (development-, and run-) environment and configure the artifact with initial version of the platform.
+|  done
+|-
+|  M13
+| Perform tests and measure performance.
+Update the artifact's description, documentation and source comments.
+|  done
+|-
+|  M15
+| Identify missing requirements and implement the most urgent ones.
+Complete the documentation for alpha release and check overall integration with the final components.
+Identify and propose missing functionalities and improvements.
+|  done
+|-
+|  M18
+| Look for an easier and more efficient options for configuration and setup.
+Eliminate external TableLayout dependency.
+|  done
+|-
+|  M20
+| Adapt to new container specification.
+Make scrollbars bigger.
+Enhance look and feel for pop-up messages.
+Move config file "formsPrototypes.properties" from OS user's directory to common config directory.
+|  done
+|-
+|  M26
+| Adapt to new version of the platform: new profiling ontology, new data representation and replace  UI Bus instead I/O buses.
+|  done
+|-
+|  M33
+| Continue testing and apply updates and possible bug fixes as needed.
+|  ongoing
+|-
+|}
+
+===Test cases===
+* tests will be done in scope of the preparation for demonstrator
+

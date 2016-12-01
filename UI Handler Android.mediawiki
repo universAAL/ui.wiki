@@ -1,0 +1,53 @@
+==GUI-based interaction for Android (ui.handler.android)==
+===Black box description===
+This artifacts will provide UI Handler implementation for Android.
+
+===Bundles===
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Android UI Handler''
+|-
+|  Maven artefact
+| org.universAAL.ui / ui.handler.android
+|-
+|  SVN Address
+| [http://forge.universaal.org/svn/android/trunk/handler.android''&lt;svn&gt;''/android/trunk/ui.handler.android]
+|-
+|  Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+|}
+
+===Requirements===
+*'''RC3_TR1''' ''Consistent look and feel''
+*'''RC3_TR6''' ''Adequate data presentation''
+
+===Features===
+Render abstract UI representation in Android environment.
+
+<!--===Design decisions & specification===
+-->
+===Implementation===
+
+====Development plan====
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" | Plan
+! align="left" bgcolor="#DDDDDD" | Description
+! align="left" bgcolor="#DDDDDD" | Status
+|-
+|  M18
+| 1st OSGi based version available.
+|  done
+|-
+|  M26
+| Version adapted to the newest (1.1.0) release of the runtime platform available.
+|  done
+|-
+|  M33
+| Provide Android native version when middleware is transfered to Android.
+|  not started
+|-
+|}
+
+===Test cases===
+* testing planned with different application that need Android based handler
+
