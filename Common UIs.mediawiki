@@ -41,7 +41,7 @@ Example UI Handlers that are planned in scope of universAAL are:
 * [[UI Handler Kinect|Gesture UI Handler]]
 * [[UI Handler GUI Deprecated|OLD-Deprecated GUI UI Handler]]
 * [[UI Handler Android|Android UI Handler]]
-* [[UI Handler Voice|Voice UI Handle]]
+* [[UI Handler Voice|Voice UI Handler]]
 
 
 == Chapters ==
