@@ -1,8 +1,8 @@
 ==Web-based interaction via browsers (ui.handler.web.html)==
 ===Black box description===
-This artefact provides a web interface mainly intended to offer AAL space configuration possibility from outside world. 
+This artefact provides a web interface mainly intended to offer uSpace configuration possibility from outside world. 
 
-Web UI Handler is used for interacting with a system via web interface. it is intended for both elderly, careguivers and managers to access remotely to interface and or configure applications or the AAL space. 
+Web UI Handler is used for interacting with a system via web interface. it is intended for both elderly, careguivers and managers to access remotely to interface and or configure applications or the uSpace. 
 
 ===Bundles===
 {|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"

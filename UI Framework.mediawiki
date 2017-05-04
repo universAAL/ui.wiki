@@ -7,7 +7,7 @@ __TOC__
 
 
 ==Black box description==
-The UI Framework as a building block in the universAAL reference architecture is the only abstract building block in the '''core''' of the universAAL runtime support for AAL Spaces that is related to the explicit interaction between human users and AAL Spaces. Hence, this building block must cover all the requirements that are considered as general and must realize shared mechanisms needed for facilitating the development of I/O channel managers and applications.
+The UI Framework as a building block in the universAAL reference architecture is the only abstract building block in the '''core''' of the universAAL runtime support for uSpaces that is related to the explicit interaction between human users and uSpaces. Hence, this building block must cover all the requirements that are considered as general and must realize shared mechanisms needed for facilitating the development of I/O channel managers and applications.
 
 <u>Note:</u> before going further it is important to mention that there is a special chapter on how to use UI Framework in the [http://forge.universaal.org/wiki/support:RD_Handling_User_Interaction Reference Documentation].
 
@@ -176,7 +176,7 @@ The initial implementation was taken from PERSONA but was upgraded in universAAL
 
 After the Input and output buses of PERSONA where merged into the UI bus, there where some further adaptations needed (specially bug fixing). This adaptations resulted in a stacked bus strategy where each part of the stack takes care of a specific part of the protocol, some of the stack components can be generalized for other buses:
 * Coordination Management: a generalizable stack component. Implements the communications undertaken by peers to decide who is the coordinator, generally by run configuration there is only one coordinator node, that is the one running the Dialog Manager. Improvements:
-** Coordinator can resign, enabling restarting of the DM (because it failed, it was updated, ...) without the need to restart all of the AALSpace nodes' UI bus
+** Coordinator can resign, enabling restarting of the DM (because it failed, it was updated, ...) without the need to restart all of the uSpace nodes' UI bus
 ** Coordination negotiation: when 2 or more nodes attempt to cease Coordinator status, only one of them is granted.
 ** Coordinator loss actions: when the coordinator is lost (because it resigned or because the communication is lost) the bus returns to a safe state waiting for a new coordinator
 ** Coordinator automatically sends coordinator notification message to joining nodes (avoiding sending a request).
@@ -188,7 +188,7 @@ After the Input and output buses of PERSONA where merged into the UI bus, there 
 ** when coordinator looses connection with handlers it automatically re assigns the lost requests in the process
 ** when a peer looses connection with coordinator, handlers are notified to cut all dialogs
 * Caller Management: the UI specific component that implements the communications between the DM and the UI Callers.
-** when the coordinator instance detects a node leaving the AALSpace, it automatically aborts all of the pending UI Requests
+** when the coordinator instance detects a node leaving the uSpace, it automatically aborts all of the pending UI Requests
 ** when a peer detects the coordinator is lost it automatically notifies all of its callers that the dialog has been aborted.
 
 ====Development plan====
