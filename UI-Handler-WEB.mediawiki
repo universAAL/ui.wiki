@@ -34,11 +34,6 @@ Web UI Handler is used for interacting with a system via web interface. it is in
 |-
 |}
 
-===Requirements===
-*'''RC3_TR1''' ''Consistent look and feel''
-*'''RC3_TR6''' ''Adequate data presentation''
-*'''RC3_TR9''' ''Highly responsive UIs''
-
 ===Features===
 * converts HTTP requests into UI Responses
 * converts UI Requests into HTML output to be shown in browser
@@ -48,9 +43,9 @@ Web UI Handler is used for interacting with a system via web interface. it is in
 ====Configuration====
 The configuration of the handler is mainly done in the .properties file located in <configurations>/ui.handler.web.html folder (where <configurations> is the configuration folder of the container).
 *html.properties
-:'''css.location''': The location (URL) of the CSS sheet to use. default will be set to a copy of [http://forge.universaal.org/svn/uaal_ui/trunk/ui.handler.web.html/src/main/resources/default.css this file] created if not found in the resources.dir. 
+:'''css.location''': The location (URL) of the CSS sheet to use. default will be set to a copy of [https://github.com/universAAL/ui/tree/master/ui.handler.web.html/src/main/resources/default.css this file] created if not found in the resources.dir. 
 :: tip: You may also use the default template or edit it to change the look and feel of the html output.
-:'''resources.dir''': The location (URL) of where the cached resources will be copied to. By default this location will be set to <configurations>/ui.handler.web.html/resources/ (where <configurations> is the configuration folder of the container).
+:'''resources.dir''': The location (URL) of where the cached resources will be copied to. By default this location will be set to &lt;configurations&gt;/ui.handler.web.html/resources/&lt;/configurations&gt; (where &lt;configurations&gt; is the configuration folder of the container).
 :: tip: set this location to a non-critical folder in the file system (like a partition backed by HDD, instead of a SSD) or a temp folder (resources will be copied if not found so if the folder is empty or does not exists it will create a new cache).
 :'''service.relURL''': This is the suffix to use when accessing the servlet, must start with "/". Default "/universAAL"
 :'''session.timeout''': The time elapsed, in milliseconds, to consider the session finished. default is 300000 (5 minutes)
@@ -61,7 +56,7 @@ This component has been developed from scratch in universAAL and will build on t
 
 The handler is accessible by entering <protocol>://<ip>:<port>/<service.relURL> in any browser (best results with chromium browser).
 
-*The <ip> and <port> are determined by the configuration used by servlet container (Jetty through the ri.servicegateway library). The <ip> may also be mapped to a dns, read the [http://forge.universaal.org/wiki/rinterop:Remote_Administration#Exporting_Features_Remotely Exporting Features guideline]. 
+*The <ip> and <port> are determined by the configuration used by servlet container (Jetty through the ri.servicegateway library). The <ip> may also be mapped to a dns, read the [https://github.com/universAAL/remote/wiki/Service-Gateway Exporting Features guideline]. 
 *<protocol> by default is http, but the Jetty configuration also allows secure http protocol (https), recommended for external usage.
 *<service.relURL> is set as a configuration parameter, by default is "universAAL".
 
