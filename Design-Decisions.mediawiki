@@ -283,7 +283,7 @@ There are two types of data presented to the user:
 * static info derived from the system DB 
 * list of appointments, status of the house, a set of exercise lessons etc.
 * ad hoc generated alerts. In this case the SAM decides as a high-level concept what kind of information should be presented to the user (like inform the user about pending medication), then based on the available media (output devices) and its internal workflow, it invokes the service dealing with the given device providing more specific message content (eg. name of the audio file to be played, details for constructing the servlet message etc.). Then this device service takes care to present the content to the user over its device.
- 
+
 Middleware/platform-wise, very simple dialogs of two forms are supported: questions with yes/no answers and notifications that need  a confirmation. This is done by utilizing workflows written in the BPEL, where services can be executed and responses can be waited for. Multimodality is achieved by an extended version of the Diane Service Description framework in which as a response to a semantic service request simply multiple services are executed. In general, SOPRANO does not provide a sophisticated dialog and multimodality support. Our main goal was to keep it simple and shift complex dialogs and user interaction completely into the services and if possible not to share any of this information with the central system.
 
 === Comparison with ISO/IEC 24752 or Universal Remote Console&trade; (URC) ===
