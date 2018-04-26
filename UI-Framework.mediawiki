@@ -2,7 +2,7 @@
 ==Black box description==
 The UI Framework as a building block in the universAAL reference architecture is the only abstract building block in the '''core''' of the universAAL runtime support for uSpaces that is related to the explicit interaction between human users and uSpaces. Hence, this building block must cover all the requirements that are considered as general and must realize shared mechanisms needed for facilitating the development of I/O channel managers and applications.
 
-<u>Note:</u> before going further it is important to mention that there is a special chapter on how to use UI Framework in the [http://forge.universaal.org/wiki/support:RD_Handling_User_Interaction Reference Documentation].
+<u>Note:</u> before going further it is important to mention that there is a special chapter on how to use UI Framework in the [https://github.com/universAAL/platform/wiki/UI-Bus-%28Quick%29 Reference Documentation].
 
 The selected PERSONA solution covered most of these requirements by building on top of the middleware and the framework for supporting context-awareness (which is also adopted by the Context Expert Group in universAAL).
 
@@ -141,7 +141,7 @@ UI Bus adds current adaptation parameters to the call (with the help of Dialog M
 
 UI Handlers implement UIHandler interface since only instances of this class can handle UI requests. UI Handlers announce their capabilities when registering with the UI bus.
 
-When UI Caller send abstract representation of user interface to the bus there is no notion of how this will be rendered at the end so in case some additional (not obligatory) "instructions" want to be sent to UI Handler recommendation ontology can be used (see [http://forge.universaal.org/wiki/ontologies:Recommendations '''ont.recommendations'''] )
+When UI Caller send abstract representation of user interface to the bus there is no notion of how this will be rendered at the end so in case some additional (not obligatory) "instructions" want to be sent to UI Handler recommendation ontology can be used (see [https://github.com/universAAL/ontology/wiki/Recommendations '''ont.recommendations'''] )
 
 
 The initial implementation was taken from PERSONA but was upgraded in universAAL. 
@@ -170,10 +170,10 @@ After the Input and output buses of PERSONA where merged into the UI bus, there 
 Dialog manager: Dialog Manager is the main component for handling system dialogs. It (1) represents the whole system by providing different flavours of system menus, managing system reactivity and handling context-free user input,  (2) assists the UI buses by acting as a representative for the framework supporting context-awareness & personalization and by providing user-specific dialog management, (3) provides persistency mechanism for dialogs, (4) provides a mechanisms for a user to edit UI related preferences profile. It is also responsible for offering a unified view of all services available on the platform and a method to search for specific services.
 
 It provides a screen and enabling the user to directly access (see and modify) preferences related to user interaction parameters (see
-[http://forge.universaal.org/wiki/ontologies:UI_Preferences_subprofile '''ont.profile.ui.preferences'''] )
+[https://github.com/universAAL/ontology/wiki/UI-Preferences-subprofile '''ont.profile.ui.preferences'''] )
 
 It enables different means of loading a main menu to the user: automatically during runtime (see
-[http://forge.universaal.org/wiki/ontologies:MainMenu_subprofile '''ont.profile.ui.mainmenu'''] ) and from local configuration file.
+[https://github.com/universAAL/ontology/wiki/MainMenu-subprofile '''ont.profile.ui.mainmenu'''] ) and from local configuration file.
 
 It adds persistency to the dialogues exchanged between application and users so even if system goes down those dialogues will not be lost.
 
