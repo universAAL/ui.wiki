@@ -37,11 +37,11 @@ A LAF package Has to contain ''LAF'' classes (it is recommended to have at least
 The LAF package may contain helper classes, it is recommended to locate these in an inner Java package to avoid the Mapper confusing them with actual ''LAF'' classes.
 
 Always from either a ''Model'' or ''LAF'' class you can call the getRenderer() method, this object gives access to the Handler's context and user's preferences/impariments, as well as configuration parameters, and constants. This way you can implement a true context aware LAF! In the future this method will also give access to the uiPreferencesProfile or even the LAFProfile enabling true fine tuning by the user.
-Please look at the [http://depot.universaal.org/Resources/maven-site/1.2.0/uaal_ui/ui.handler.gui.swing/apidocs/index.html javadoc] to find the useful methods provided by '''Renderer''', '''Model''', '''FormModel''', and '''LabelModel'''.
+Please look at the [http://depot.universaal.org/Resources/maven-site/latest/uaal_uiui/ui.handler.gui.swing/apidocs/index.html javadoc] to find the useful methods provided by '''Renderer''', '''Model''', '''FormModel''', and '''LabelModel'''.
 
 
 ==Using a LAF different than defaultLAF==
-To use your LAF package, remember to include the jar library (in maven reference) in the [http://forge.universaal.org/wiki/support:External_Runners runner configuration] after installing or deploying it with maven.
+To use your LAF package, remember to include the jar library (in maven reference) in the run configuration after installing or deploying it with maven.
 
 Also edit the LookandFeel.package property to point to the desired package.
 
