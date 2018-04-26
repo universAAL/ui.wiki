@@ -1,12 +1,3 @@
-<span style="font-size: small"> [[Home|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] ['''2'''] [[UI Framework|3]] [[Common UIs|4]] | </span> <span style="font-size: small"> [[UI Framework|next >>]] </span>  
-
-
-<font size="6">General Design Decisions from Consolidation Process</font>
-
-
-__TOC__
-
-
 ==Design decisions==
 
 The world is entering an era of pervasive computing where networking and computing capabilities are being integrated into the physical world more and more. This means that we have to deal with highly distributed systems of networked interactive devices. Ambient Intelligence as the technological discipline underlying AAL builds on the paradigm of pervasive computing in order to create smart environments that are tailored to users' specific needs. A challenge that arises here is the wish to keep the multiplicity of functional units hidden to humans while making the functionality provided by them easily available by supporting natural ways of interaction among human users and uSpaces. Considering that uSpaces target the assistance of several types of users with different needs, preferences, and cultural and educational backgrounds, this will bring to the fore many additional challenges, such as adaptability, customization and personalisation. Therefore, a special attention has to be put on designing interactive means that could adequately cope with this nontrivial and demanding requirements.
@@ -304,7 +295,7 @@ With regard to the UCH middleware, the following considerations prevented the UI
 * On one side, the main concept for personalization in URC is based on the provision of alternative UIs; therefore, the UCH middleware has not had the support for adaptivity (context-awareness + personalization) in its focus (as of August 2011) therefore it lacks a core requirement of UIM and a major feature needed in such smart environments as uSpaces.
 * On the other side, the scope of the UCH middleware goes beyond the focus of the UIM EG, involving also the middleware, LDDI, and service infrastructure expert groups directly and all the other expert groups indirectly; hence, any decision here needs the involvement of all the technical work packages of the universAAL project.
 
-The project board of universAAL is considering high-level interactions with openURC in order to evaluate further possibilities for collaboration. The UIM expert group has recommended to consider interoperability at the level of device binding and, more importantly, at the level of sharing UI resources (see also [http://forge.universaal.org/gf/project/uaal_ui/forum/?_forum_action=MessageReply&message_id=404&quote=1&thread_id=48&action=ForumBrowse&forum_id=89 this post in the UIM forum]).
+The project board of universAAL is considering high-level interactions with openURC in order to evaluate further possibilities for collaboration. The UIM expert group has recommended to consider interoperability at the level of device binding and, more importantly, at the level of sharing UI resources<!-- (see also [http://forge.universaal.org/gf/project/uaal_ui/forum/?_forum_action=MessageReply&message_id=404&quote=1&thread_id=48&action=ForumBrowse&forum_id=89 this post in the UIM forum])-->.
 
 == Adoption of technologies ==
 According to the design decisions and the analysis of the input projects, it was decided to use the PERSONA approach as base in UIM.
@@ -312,7 +303,7 @@ According to the design decisions and the analysis of the input projects, it was
 == Footnotes ==
 {|
 |- valign="top"
-|[1]||What the universAAL expert group [http://forge.universaal.org/gf/project/lddi LDDI] does for binding non-universAAL-aware special-purpose devices is basically following a similar logic, namely using Embedded Bindings or Legacy Drivers for providing wrappers that interact at the abstraction level defined by universAAL. The other way around, developers of universAAL-aware drivers for binding input and output channels are expected to follow the LDDI specifications, especially
+|[1]||What the universAAL expert group [https://github.com/universAAL/lddi/wiki LDDI] does for binding non-universAAL-aware special-purpose devices is basically following a similar logic, namely using Embedded Bindings or Legacy Drivers for providing wrappers that interact at the abstraction level defined by universAAL. The other way around, developers of universAAL-aware drivers for binding input and output channels are expected to follow the LDDI specifications, especially
 * the provided design pattern with the access, abstraction, and integration layers, as well as
 * the recommendation about unifying the representation of equivalent domains in the abstraction layer independently from the concrete representations put forward by the legacy drivers (the fourth part of the UI Model enumerated [[#UI Model|here]] is a step towards providing such unifying representations).
 |- valign="top"
@@ -330,10 +321,3 @@ According to the design decisions and the analysis of the input projects, it was
 |- valign="top"
 |[8]||Looije, R., te Brake, G., Neerincx, M.: Usability Engineering for Mobile Maps. In: Proc. International Conference on Mobile Technology, Applications, and Systems (Mobility 2007), pp. 532–539 (2007):
 |}
-
-== Chapters ==
-
-*[[Home|1 - Introduction to the User Interaction management Expert Group]]
-*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[UI Framework|3 - The universAAL UI Framework]] 
-*[[Common UIs|4 - Example UI Handlers in universAAL]]
