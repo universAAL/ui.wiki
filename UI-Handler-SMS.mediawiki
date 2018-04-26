@@ -50,7 +50,7 @@ Default account info is following:
 user=uAAL
 pass=universaal
 
-All that is needed for sending sms (apart from including SMS Handler bundle in the launch configuration with working account for bulksms and working internet connection) is including following code (taken from http://forge.universaal.org/svn/support/trunk/samples/ui.handler.sms.tester) into your application:
+All that is needed for sending sms (apart from including SMS Handler bundle in the launch configuration with working account for bulksms and working internet connection) is including following code into your application:
 
 ```java
 //create dialog to send to SMS handler
