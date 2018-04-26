@@ -1,14 +1,9 @@
-<span style="font-size: small"> [[UI Framework|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] [[General Design Decisions from Consolidation Process|2]] [[UI Framework|3]]  ['''4'''] | </span> <span style="font-size: small"> next >></span>   
-
-<font size="6">Example UI Handlers in universAAL</font>
-
-
 {{TOClimit|2}}
 
 ==Black box description==
 Common UIs building block is a collection of UI handlers and Supporting UI services.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/Common_UIs_building_block.png|550px|center]]
+[[Common_UIs_building_block.png|550px|center]]
 
 ==Requirements==
 *'''RC3_TR1''' ''Consistent look and feel:'' The UI framework shall support a consistent look and feel between different interfaces and applications. Consistent colours, shapes and symbols should be used together with natural language and vocabulary familiar to the end user. When designing for assisted persons specific usability standards for the appropriate focus group shall be applied.
@@ -27,26 +22,15 @@ A UI Handler is a component which accepts UI Requests coming from the applicatio
 <u>Simple UI Handler</u>
 Simple UI Handler is the most basic form of UI handler that acts as a subscriber of the UI Bus and accepts the UI Requests that it can adequately present to the user. In this respect it publishes its capabilities in terms of which specific user impairments and needs it addresses. It additionally uses adaptation parameters coming from the user interaction profile data so that it enriches and personalizes the final outcome according to the user preferences. User interaction preferences are firstly defined by an Assisted Person when initializing the system and later used by Dialog Manager in the sense they are added to the UI Request coming from the application layer toward the presentation layer.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/simple_handler.png|thumb|center|350px|Simple UI Handler concept.]]
+[[simple_handler.png|thumb|center|350px|Simple UI Handler concept.]]
 
 <u>Context Aware Handler</u>
 A handler which (additionally in respect to the Simple UI Handler) adapts to the context is called a context aware handler. The means by which this handler gets context information is the context bus. So within its components it needs a context subscriber as well as a set of rules to adapt the configuration of the translator package.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/contex_aware_handler.png|thumb|center|450px|Context aware UI Handler concept.]]
+[[contex_aware_handler.png|thumb|center|450px|Context aware UI Handler concept.]]
 
 Example UI Handlers that are planned in scope of universAAL are:
 * [[UI Handler GUI Swing|GUI based UI Handler]]
 * [[UI Handler WEB|Web UI Handler]]
 * [[UI Handler SMS|SMS UI Handler]]
 * [[UI Handler Kinect|Gesture UI Handler]]
-* [[UI Handler GUI Deprecated|OLD-Deprecated GUI UI Handler]]
-* [[UI Handler Android|Android UI Handler]]
-* [[UI Handler Voice|Voice UI Handler]]
-
-
-== Chapters ==
-
-*[[Home|1 - Introduction to the User Interaction management Expert Group]]
-*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[UI Framework|3 - The universAAL UI Framework]] 
-*[[Common UIs|4 - Example UI Handlers in universAAL]]
