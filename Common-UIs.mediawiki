@@ -5,13 +5,6 @@ Common UIs building block is a collection of UI handlers and Supporting UI servi
 
 [[Common_UIs_building_block.png|550px|center]]
 
-==Requirements==
-*'''RC3_TR1''' ''Consistent look and feel:'' The UI framework shall support a consistent look and feel between different interfaces and applications. Consistent colours, shapes and symbols should be used together with natural language and vocabulary familiar to the end user. When designing for assisted persons specific usability standards for the appropriate focus group shall be applied.
-*'''RC3_TR6''' ''Adequate data presentation:'' The UI framework shall be able to provide adequate data presentation based upon the information received from the user's application (such as the target language).
-*'''RC3_TR7''' ''Short and understandable feedback:'' User interfaces shall provide short and understandable feedback to the user. Whenever possible, actions performed by user shall be reversible.
-*'''RC3_TR8''' ''Predictable and easy to learn UIs:'' User interfaces shall be predictable and easy to learn.
-*'''RC3_TR9''' ''Highly responsive UIs:'' User interfaces shall be highly responsive.
-
 ==Design decisions==
 
 Components comprising this building block are meant to be numerous since they represent the set of available plugg-in UI Handlers.
