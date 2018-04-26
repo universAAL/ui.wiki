@@ -36,9 +36,6 @@ Handles abstract UI presentation coming from the applications and presents it to
 |-
 |}
 
-===Requirements===
-*'''RC3_TR6''' ''Adequate data presentation''
-
 ===Features===
 Handles dialogs containing sms message and a number to send this message to and forwards it via designated SMS Gateway server to the receiver's mobile phone.
 This UI handler is somewhat specific in sense that it is not full-scale UI Handler (it does not have the capability to render all abstract representations of the UI data model). 
@@ -47,7 +44,7 @@ Note: current implementation uses trial account of bulksms which allows sending 
 (see here prices for buying more credits: http://bulksms.vsms.net/w/pricing.htm). For testing purposes simply create new trial account when free sms messages are depleted.
 
 Check credits by logging in here http://bulksms.vsms.net/
-Account info is read from the external configuration file in configurations/ui.handler.sms (apart from the SVN of this artefact those configuration files can, similarly as for other important platform components, be found in support SVN: http://forge.universaal.org/svn/support/trunk/samples/Runner-Folder-TEMPLATE/runner/configurations/ui.handler.sms
+Account info is read from the external configuration file in configurations/ui.handler.sms.
 
 Default account info is following:
 user=uAAL
@@ -55,7 +52,7 @@ pass=universaal
 
 All that is needed for sending sms (apart from including SMS Handler bundle in the launch configuration with working account for bulksms and working internet connection) is including following code (taken from http://forge.universaal.org/svn/support/trunk/samples/ui.handler.sms.tester) into your application:
 
-<pre>
+```java
 //create dialog to send to SMS handler
 Form f = Form.newDialog((String) null, (Resource) null);
 new SimpleOutput(f.getIOControls(), null, null, mobileNumber);
@@ -70,31 +67,8 @@ uiRequest.setPresentationModality(Modality.sms);
 
 //send UIRequest to the UI Bus
 sendUIRequest(uiRequest);
-</pre>
+```
 
 ===Design decisions & specification===
 Since SMS is also one of the identified I/O channels for delivering information to the end user it is a responsibility of this expert group to address it.
-
-===Implementation===
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M26
-| Implement 1st version of this artefact
-|  done
-|-
-|  M30
-| Apply possible updates if needed.
-|  ongoing
-|-
-|}
-
-===Test cases===
-* Example how to use this handler (how to make appropriate UI Reqests meant for sms handler) can be found in '''ui.handler.sms.tester''' artefact (under samples folder in SVN)
-SVN Address: http://forge.universaal.org/svn/support/trunk/samples/ui.handler.sms.tester
-* above mentioned special artefact is used for testing
 
