@@ -82,11 +82,8 @@ In general a dialog consists of a series of information exchange events between 
 In universAAL most initiatives fall into user-initiative stage, buth nevertheless all stages are possible depending on the different scenarios and applications residing in the system.
 
 ===Refinement in terms of software artefacts===
-
-Middleware.upper: as a complex OSGi bundle from Persona project, it covered several different requirements relevant for several different expert groups. For this reason, the universAAL expert groups decided to modularize this software in a way that the division of responsibility between the expert groups is facilitated. 
-
 Following software artefacts comprising this building block are:
-* UI Bus (building on previous, from 1.1.0 deprecated Input and Output Buses)
+* UI Bus
 * Dialog Manager
 
 == The UI Bus (mw.bus.ui) ==
@@ -248,11 +245,6 @@ the main configuration folder is called ui.dm and it may contain some configurat
 :'''mainmenu_<userID>[_<2letterLocale>].txt''': profiling store of main menu items done through service calls.
 :'''persistency''': folder containing the pending messages and pending messages for the user (the later in case of DM fail).
 
-===Implementation===
-
-====Initial implementation from selected input projects====
-
-This OSGi bundle realizes the PERSONA Dialog Manager that is mainly (1) representing the whole system (it provides system menu, handles context-free user input and manages system reactivity), and (2) assists the UI bus by acting as a representative for the framework supporting context-awareness & personalization and by providing user-specific dialog management.
 
 ==The Resource Manager (ui.resource.manager)==
 ===Black box description===
