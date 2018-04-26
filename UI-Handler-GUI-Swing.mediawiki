@@ -36,13 +36,6 @@ The new GUI UI Handler is a GUI based UI Handler that is meant to be used on nod
 |-
 |}
 
-===Requirements===
-*'''RC3_TR1''' ''Consistent look and feel''
-*'''RC3_TR6''' ''Adequate data presentation''
-*'''RC3_TR7''' ''Short and understandable feedback''
-*'''RC3_TR8''' ''Predictable and easy to learn UIs''
-*'''RC3_TR9''' ''Highly responsive UIs''
-
 ===Features===
 <u>Default Look and Feel package</u>
 
@@ -57,10 +50,10 @@ The handler will resolve URLs, remote (like "http://server/file.extension"), abs
 
 <u>Extendible Look and Feel</u>
 
-The handler enables easy [[Implementing gui.swing LAF Packages| implementation of look and feel packages]].
+The handler enables easy [[UI-Handler-GUI-Swing-(LAF-Packages)| implementation of look and feel packages]].
 
 ===Design decisions & specification===
-<!--The main difference with the [[Common UIs#GUI-based interaction using Java Swing .28ui.handler.gui.29|"old handler"]] is that it-->This handler is based on an Hierarchical Model View Controller (HMVC) methodology, explained in [http://www.slideshare.net/wths/paper-alejandro-medrano this paper]. This paradigm enables the handler to easily include plugin components such as look and feel packages and/or [[General Design Decisions from Consolidation Process#UI Model| UI Model]] extensions.
+<!--The main difference with the [[Common UIs#GUI-based interaction using Java Swing .28ui.handler.gui.29|"old handler"]] is that it-->This handler is based on an Hierarchical Model View Controller (HMVC) methodology, explained in [http://www.slideshare.net/wths/paper-alejandro-medrano this paper]. This paradigm enables the handler to easily include plugin components such as look and feel packages and/or [[Design Decisions#UI Model| UI Model]] extensions.
 
 This implementation will be useful to later extract a "Meta Handler HMVC" library that will easily enable developers to create handlers with the HMVC approach.
 
@@ -85,49 +78,3 @@ The configuration of the handler is mainly done in the .properties file located 
 : same as icons, next in check order.
 *resources/
 : same as images, next in check order.
-
-===Implementation===
-This component will be developed from scratch in universAAL and will build on the experience and identified missing functionalities while testing old GUI UI Handler.
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M18
-| Identify drawbacks of the initial ui.handler.gui and propose improvements.
-|  done
-|-
-|  M20
-| Provide initial version of the handler.
-|  done
-|-
-|  M26
-| Advanced version compatible with latest middleware ready.
-|  done
-|-
-|  M36
-| Integration with security.authenticator.
-|  done
-|-
-|  M36
-| Integration with uipreferences profile.
-|  done
-|-
-|  M36
-| Implementation of built-in audio player for audio type MediaObjects.
-|  done for wav files.
-|-
-|}
-<!--|  M36
-| Integration with resource.manager.
-|  planned
-|- -->
-
-===Test cases===
-* unit tests make sure internal components work as specified
-* integration tests will be provided
-* additionally application developers will test this artifact when writing their UI providers
-* see [http://forge.universaal.org/svn/support/trunk/samples/simple.ui simple.ui] and [http://forge.universaal.org/svn/support/trunk/samples/simple.ui.run simple.ui.run]
-
