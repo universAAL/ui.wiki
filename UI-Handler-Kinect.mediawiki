@@ -36,51 +36,29 @@ Kinect adapter supports gesture based interaction with the system. It receives m
 |-
 |}
 
-===Requirements===
-*'''RC3_TR9''' ''Highly responsive UIs''
-
 ===Features===
 * ui.kinect.adapter acts as a library while ui.kinect.adapter.instance shows how to instantiate the adapter. It fills in the TCPServer socket where the adapter listens for the messages and decides how to connect the gestures with universAAL buses.
 
 ===Design decisions & specification===
 Following figure shows the overview of the adapter. 
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/adapter1.png|550px|center]]
+[[adapter1.png|550px|center]]
 
 Green objects are part of the adapter. Red objects are universAAL specific. Blue objects are either .Net or general objects like sockets.
 
 First a TCP connection is accepted by a TCP Server which gives the resulting Socket to a Worker for IO communication. In our case, UTF-8 encoded String Lines are transmitted over the Socket. The worker then forwards the message to a message parser, which parses the message into Objects, which are forwarded to a Broker. The Broker analyses the message like a network router, and forwards it to the right recipient which could be a ServiceCaller or ContextPublisher. In the end, the ServiceCaller or the ContextPublisher creates the universAAL specific objects from the received message and makes a call to the universAAL middleware.
 
 ===Implementation===
-Current implementation forwards gestures defined in ont.handgestures ontology (from http://forge.universaal.org/wiki/ontologies:Home) to the context bus. Context Publisher publishes different Context Events so that another instance can subscribe to this events and do whatever upon receiving the event (e.g. to call some service etc.)
+Current implementation forwards gestures defined in ont.handgestures ontology (from https://github.com/universAAL/ontology/wiki) to the context bus. Context Publisher publishes different Context Events so that another instance can subscribe to this events and do whatever upon receiving the event (e.g. to call some service etc.)
 
 Class diagram of ui.kinect.adapter:
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/classd.png|550px|center]]
+[[classd.png|550px|center]]
 
 * The AbstractService and AbstractContext classes wrap the universAAL specific classes. Their purpose is to create the universAAL specific objects from the arguments received from the network. 
 * QueryService and RequestService just implement some functions of AbstractService to reduce code duplication.
 * IServiceCall and IContextPublish are the interfaces for those classes which are ServiceCallers and Context publisher and make ServiceCalls or ContextPublishes using AbstractServices and AbstractContext objects.
 * IContextCallback is an interface for the non universAAL context receivers, which receive objects instead of ContextEvents.
 * The TCPServer, Worker and Message parser classes manage network communication and forward the received objects to an IMessageBroker implementation. The DefaultBroker implementation has a HashMap for finding the right AbstractService or AbstractContext.
-
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M27
-| Functional requirements defined and specification provided.
-|  done
-|-
-|  M34
-| Implementation ready.
-|  done
-|-
-|}
-
-===Test cases===
-*integration tests will be provided
 
 ===Installation and setup instructions===
 # Download programs needed for Kinect (available from SVN: [http://forge.universaal.org/svn/uaal_ui/kinectPrerequisites ''&lt;svn&gt;''/uaal_ui/kinectPrerequisites] )
