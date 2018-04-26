@@ -3,9 +3,9 @@
 In this page you will find information on how to implement your own Look and Feel (LAF for short) packages for the gui swing handler.
 
 ==Handler Model==
-The handler design is based on [http://www.slideshare.net/wths/paper-alejandro-medrano this paper] an we will use terminology explained there to focus on how to implement LAFs. It is also recommended to have the [http://depot.universaal.org/Resources/maven-site/1.2.0/uaal_ui/ui.handler.gui.swing/apidocs/index.html javadoc] opened along with this page.
+The handler design is based on [http://www.slideshare.net/wths/paper-alejandro-medrano this paper] an we will use terminology explained there to focus on how to implement LAFs. It is also recommended to have the [http://depot.universaal.org/Resources/maven-site/latest/uaal_uiui/ui.handler.gui.swing/apidocs/index.html javadoc] opened along with this page.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/HANDLER.GUI.SWING_Design.png|thumb|450px|Design proposed in paper.]]
+[[HANDLER.GUI.SWING_Design.png|thumb|450px|Design proposed in paper.]]
 
 The Mapping of this design to the actual implementation is as follows:
 * Main Hub(MH) ->  Renderer
@@ -61,7 +61,7 @@ To do so it is best recommended to create your own package extending the default
 ===From scratch method===
 Shall your LAF package require radical changes of the defaultLAF, then it is recommended to create your own package.
 
-Start by creating a project based on the following [http://forge.universaal.org/wiki/support:Using_Archetypes archetype]: 
+Start by creating a project based on the following [https://github.com/universAAL/maven/wiki/Using-Archetypes archetype]: 
 org.universAAL.ui.gui.swing/defaultBasedLAF-archetype/1.2.0 .
 
 This new project will contain all needed classes for the LAF package, and these classes will produce a LAF exactly the same as the default package.
