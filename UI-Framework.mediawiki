@@ -330,7 +330,7 @@ e.g. if
 # 404 if requested resource is not found (see Figure below)
 # 200 ok if requested resource is found
 
-[[bad url.png|500px|center]]
+[[bad_url.png|500px|center]]
 
 ===Implementation===
 Servlet exposing resources is registered on "/resources" URI. 
