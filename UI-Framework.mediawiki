@@ -1,10 +1,3 @@
-<span style="font-size: small"> [[General Design Decisions from Consolidation Process|<< prev]] </span> <span style="font-size: medium"> | [[Home|1]] [[General Design Decisions from Consolidation Process|2]] ['''3'''] [[Common UIs|4]] | </span> <span style="font-size: small"> [[Common UIs|next >>]] </span>  
-
-<font size="6">The universAAL UI Framework</font>
-
-
-__TOC__
-
 
 ==Black box description==
 The UI Framework as a building block in the universAAL reference architecture is the only abstract building block in the '''core''' of the universAAL runtime support for uSpaces that is related to the explicit interaction between human users and uSpaces. Hence, this building block must cover all the requirements that are considered as general and must realize shared mechanisms needed for facilitating the development of I/O channel managers and applications.
@@ -13,23 +6,13 @@ The UI Framework as a building block in the universAAL reference architecture is
 
 The selected PERSONA solution covered most of these requirements by building on top of the middleware and the framework for supporting context-awareness (which is also adopted by the Context Expert Group in universAAL).
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/UI_Fw.png|400px|center]]
-
-==Requirements==
-* '''RC3_R1''' ''User Interface framework:'' The Reference Architecture shall define a UI framework that simplifies the development of end user appropriate HCI.
-
-* '''RC3_TR2''' ''Multi-modal user interaction:'' The UI framework shall support multi-modal user interaction.
-* '''RC3_TR3''' ''Input fusion and output fission:'' The UI framework shall be able to combine the input from multiple devices into one in-put representation (input fusion) and to split one output representation into the output to multiple de-vices (output fission) in a meaningful way.
-* '''RC3_TR4''' ''Adaptability and adaptivity:'' The UI framework shall support adaptability (allowing change in order to meet user requirements and preferences prior to the start of the interaction) and adaptivity (allowing the system to alter its interaction during run-time).
-* '''RC3_TR5''' ''Independence between application and presentation layer:'' The UI framework shall enable independence between application and presentation layer.
-* '''RC3_TR10''' ''Pluggable UIs:'' The UI framework shall support pluggable UIs.
-* '''RC3_TR11''' ''UI model based on open standards:'' The UI framework shall support UI model based on open standards.
+[[UI_Fw.png|400px|center]]
 
 ==Design decisions==
 
 The following figure illustrates separation of application and presentation layers and the overall workflow of the UIM framework from the application inception of the abstract description of the user interface till the delivery of this output to the end user and then collecting of possible input from the user and delivering it back to the application.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/UIMfw_overall.png|700px|center|UIM Fw workflow]]
+[[UIMfw_overall.png|700px|center|UIM Fw workflow]]
 
 Note: content in this section will be added in next version of the deliverable
 
@@ -40,9 +23,9 @@ In universAAL own java implementation of XForms specification is used for RDF-ba
 Apart from being based on open standard it enables separation of application and presentation layers which are two identified requirements for this Expert Group.
 '''Dialog''' in universAAL UIM Framework is a „Form” containing both form data and form controls. 
 Next figure shows 3 groups in a "Form"
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/form.png|600px|center]]
+[[form.png|600px|center]]
 In universAAL we distinguish 4 types of a dialog that are as follows
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/dialogs.png|600px|center]]
+[[dialogs.png|600px|center]]
 
 ===Adaptation parameters===
 
@@ -61,17 +44,17 @@ This call can be local or remote depending on the fact if the called UI Handler 
 
 When considering UI Framework from application point of view, the application is sending the request to the UI Fw that some dialog (screen if we talk about GUI) should be presented to the end user. When user is finished with inputing the data that the application asked for he submits the dialog and the response carrying his input is wrapped within UIResponse returning to the calling application.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/UIReq1.png|400px|center]] 
+[[UIReq1.png|400px|center]] 
 
 The message carrying the abstract representation of the user interface is traveling as a payload within UIRequest. Apart from the abstract representation of the user interface the UIRequest is carrying some additional information send by the application, but also acts as a container for adding UI Preference or adaptation parameters that are added by the Dialog Manager and user by the UI Bus (more concretely UI Bus Strategy) for determining the UI Handler that should be used for interaction with the end user (defined by the application).
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/UIRequest.png|400px|center]]
+[[UIRequest.png|400px|center]]
 
 <u>The notion of an UI Handler Profile</u>
 
 UI Handlers provide at the registration time info about themselves. This way the UI Framework knows which UI Handler has which capabilities and can use this information when deciding best UI Handler for delivering UIRequest (coming from the applications) to designated user.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/UIHandlerProfile.png|400px|center]]
+[[UIHandlerProfile.png|400px|center]]
 
 ===User-centred dialog management===
 
@@ -148,14 +131,6 @@ It takes the adaption parameters from the Dialog Manager and finds the UI Handle
 |-
 |}
 
-===Requirements===
-
-* '''RC3_TR2''' ''Multi-modal user interaction''
-* '''RC3_TR3''' ''Input fusion and output fission:''
-* '''RC3_TR5''' ''Independence between application and presentation layer''
-* '''RC3_TR10''' ''Pluggable UIs''
-* '''RC3_TR11''' ''UI model based on open standards''
-
 ===Features===
 
 * Provides (defines) a UI model for the independence between application layer and presentation layer, 
@@ -190,52 +165,6 @@ After the Input and output buses of PERSONA where merged into the UI bus, there 
 * Caller Management: the UI specific component that implements the communications between the DM and the UI Callers.
 ** when the coordinator instance detects a node leaving the uSpace, it automatically aborts all of the pending UI Requests
 ** when a peer detects the coordinator is lost it automatically notifies all of its callers that the dialog has been aborted.
-
-====Development plan====
-
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M12
-| Install and configure the artifact with the available platform for uaal.
-|  done
-|-
-|  M13
-| Perform tests and measure performance.
-|  done
-|-
-|  M15
-| Identify missing requirements and implement the most urgent ones.
-Complete the documentation for alpha release and check overall integration with the final components.
-|  done
-|-
-|  M20
-| Adapt to new container specification. 
-Upgrade the specification in all aspects including the dialog package and the protocols. 
-|  done
-|-
-|  M24
-| Replace I/O buses with the UI Bus.
-Update overall javadoc.
-|  done
-|-
-|  M26
-| Adapt to new data representation and profiling ontology.
-|  done
-|-
-|  M28
-| Finalize the provision of adaptation parameters, such as the concrete rules for determining the modality, the necessity to use private I/O channels resp. the freedom to use public I/O channels, etc.
-Investigate security-enhanced matchmaking, support for redundant dialog manager and addition of new features like “apply” and “overlay” protocols.
-|  done
-|-
-|}
-
-===Test cases===
-
-* all components dealing with the user interaction depend on this component which lies in the foundation. 
-* all tests of UI management related components will use, inevitably, this component to work, so every test of any other user interaction related component works as a basic test for the UI Bus.
 
 ==The dialog manager (ui.dm)==
 
@@ -287,13 +216,6 @@ When adding adaptation parameters to the UIRequests (arriving from the UICallers
 |-
 |}
 
-===Requirements===
-
-* '''RC3_TR2''' ''Multi-modal user interaction''
-* '''RC3_TR4''' ''Adaptability and adaptivity''
-* '''RC3_TR5''' ''Independence between application and presentation layer''
-* '''RC3_TR10''' ''Pluggable UIs''
-
 ===Features===
 
 * Handles system-wide dialogs:
@@ -331,68 +253,6 @@ the main configuration folder is called ui.dm and it may contain some configurat
 ====Initial implementation from selected input projects====
 
 This OSGi bundle realizes the PERSONA Dialog Manager that is mainly (1) representing the whole system (it provides system menu, handles context-free user input and manages system reactivity), and (2) assists the UI bus by acting as a representative for the framework supporting context-awareness & personalization and by providing user-specific dialog management.
-
-====Development plan====
-
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M12
-| Install and configure the artifact with the available platform for universAAL.
-|  done
-|-
-|  M13
-| Perform tests and measure performance.
-|  done
-|-
-|  M15
-| Identify missing requirements and implement the most urgent ones. 
-Complete the documentation for alpha release and check overall integration with the final components.
-|  done
-|-
-|  M16
-| Fix hierarchical menus.
-|  done
-|-
-|  M20
-| Adapt to new container specification.
-|  done
-|-
-|  M26
-| Adapt to new data representation and profiling ontology.
-Implement and apply 1st version of the ui preferences ontology.
-Update javadoc.
-Apply replacement of I/O buses to new UI bus.
-|  done
-|-
-|  M27
-| Provide advanced ui preferences ontology.
-Replace direct MySQL connection (with Jena converter) with calling of the CHE component for providing adaptation parameters.
-Test new implementation and if there are no major drawbacks make the replacement permanent.
-|  done
-|-
-|  M29
-| finish the implementation of the upgraded specification.
-See if system reactivity could be moved to SIEG group in the future.
-Consider (reassess and depending on the priority proceeded with implementation):<br>
-a)  overlaying of one dialog over another one to see how to upgrade current solution especially when dealing with important notifications <br>
-b)  automatic main menus as an alternative to configuration files by taking into account access rights of different users <br>
-c)  simulation mode to dialogs while changing adaptation parameters <br>
-d)  seamless use and interaction by multiple users at once<br>
-e)  possible additional "standard dialogs" beyond suspending running dialogs & resuming with them<br>
-f)  possibility for proactively initiating dialogs that fit to a current situation, e.g. "service chaining"<br>
-g)  different ordering of menus according to frequency of use or situational conditions<br>
-h)  storing (part of) user interaction history<br>
-|  ongoing
-|-
-|}
-
-===Test cases===
-
-* special interaction test will be implemented in order to test this component
-* in addition all tests of UI Handlers work as a basic test for the Dialog Manager.
 
 ==The Resource Manager (ui.resource.manager)==
 ===Black box description===
@@ -433,10 +293,6 @@ Please note that there are currently two versions available with one going to be
 |-
 |}
 
-===Requirements===
-*'''RC3_TR5''' ''Independence between application and presentation layer''
-*'''RC3_TR10''' ''Pluggable UIs''
-
 ===Features===
 * Resources are stored in common universAAL configurations folder.
 * Resources are available (for UI Handlers to obtain) via HTTP GET/POST requests.
@@ -474,7 +330,7 @@ e.g. if
 # 404 if requested resource is not found (see Figure below)
 # 200 ok if requested resource is found
 
-[[https://raw.githubusercontent.com/wiki/universAAL/ui/bad url.png|500px|center]]
+[[bad url.png|500px|center]]
 
 ===Implementation===
 Servlet exposing resources is registered on "/resources" URI. 
@@ -484,31 +340,6 @@ The IP and port number are determined by the configuration used by servlet conta
 * In Apache Felix this means editing the system properties (..runner/felix/system.properties) with parameter ''org.osgi.service.http.port''.
 * In Apache Karaf this means editing the Jetty.xml file (in etc/ folder) the tag for ''jetty.port''.
 
-====Development plan====
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" | Plan
-! align="left" bgcolor="#DDDDDD" | Description
-! align="left" bgcolor="#DDDDDD" | Status
-|-
-|  M28
-| Finish specification and implementation.
-|  done
-|}
-<!--|-
-|  M33
-| Continue testing and apply updates and possible bug fixes as needed.
-|  ongoing
-|- -->
-
-===Test cases===
-* tests will be done in scope of the preparation for demonstrator
 
 == Footnotes ==
 [1] C. LeRouge, J. Ma, S. Sneha, K. Tolle, User profiles and personas in the design and development of consumer health technologies, International Journal of Medical Informatics, 2011.
-
-== Chapters ==
-
-*[[Home|1 - Introduction to the User Interaction management Expert Group]]
-*[[General Design Decisions from Consolidation Process|2 - General Design Decisions from Consolidation Process]]
-*[[UI Framework|3 - The universAAL UI Framework]] 
-*[[Common UIs|4 - Example UI Handlers in universAAL]]
