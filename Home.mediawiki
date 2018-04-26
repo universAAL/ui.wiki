@@ -1,35 +1,25 @@
-
-==ID Card==
 {| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Expert Group: ''User Interaction Management''
+! align="left" bgcolor="#DDDDDD" colspan="2" | Links of Interest 
 |-
-<!--
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forge Project Home
-| http://forge.universaal.org/gf/project/uaal_ui/
+| Pax Composite Bundle
+| -
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | SVN Root Repository
-| http://forge.universaal.org/svn/uaal_ui
+| Karaf Feature
+| -
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Wiki Home
-| http://forge.universaal.org/wiki/Home
+| Javadoc
+| https://universaal.github.io/ui/ui.pom/apidocs/index.html
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Tracker Home
-| http://forge.universaal.org/gf/project/uaal_ui/tracker/
+| Maven Site
+| https://universaal.github.io/ui/ui.pom/index.html
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Forums
-| http://forge.universaal.org/gf/project/uaal_ui/forum/
+| Repository Status
+| https://github.com/universAAL/platform/wiki/Repository-Status
 |-
--->
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Continuous Integration
-| http://depot.universaal.org/hudson/job/ui/
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Javadoc
-| http://depot.universaal.org/hudson/job/ui/site/ui.pom/apidocs/index.html
-|-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Release Repository
+| Maven Release Repository
 | http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/
 |-
-| class="uaal_project_id_card_highlight" bgcolor="#EEEEEE" | Maven Snapshot Repository
+| Maven Snapshot Repository
 | http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/
 |}
 
