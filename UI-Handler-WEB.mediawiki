@@ -40,7 +40,7 @@ The configuration of the handler is mainly done in the .properties file located 
 ==Implementation==
 This component has been developed from scratch in universAAL and will build on the experience of developing the ui.handler.gui.swing adapted to the http particularities.
 
-The handler is accessible by entering <protocol>://<ip>:<port>/<service.relURL> in any browser (best results with chromium browser).
+The handler is accessible by entering &lt;protocol&gt;://&lt;ip&gt;:&lt;port&gt;/&lt;service.relURL&gt; in any browser (best results with chromium browser).
 
 *The <ip> and <port> are determined by the configuration used by servlet container (Jetty through the ri.servicegateway library). The <ip> may also be mapped to a dns, read the [https://github.com/universAAL/remote/wiki/Service-Gateway Exporting Features guideline]. 
 *<protocol> by default is http, but the Jetty configuration also allows secure http protocol (https), recommended for external usage.
