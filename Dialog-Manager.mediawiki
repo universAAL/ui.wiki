@@ -13,37 +13,20 @@ It adds persistency to the dialogues exchanged between application and users so 
 When adding adaptation parameters to the UIRequests (arriving from the UICallers) it also adds most current user location to it (if it is up to date - since this iformation is constantly refreshed and has an expiration time that is configurable in DM) enabling follow me scenario (since this information is also used within ui bus strategy when determining best suited UI Handler.
 
 ==Bundles==
-
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''Dialog Manger''
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Dialog Manger''
 |-
-|  Maven artefact
+| Maven artefact
 | org.universAAL.ui / ui.dm
 |-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.ui/ui.dm/x.y.0/composite
+| Pax Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.dm/'''x.y'''.0/composite
 |-
-|  SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/dm ''&lt;svn&gt;''/uaal_ui/trunk/dm]
+| Karaf Feature
+| uAAL-UI.DM
 |-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.dm/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.dm/]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/ui/site/ui.dm/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.dm/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.dm/ ''&lt;maven-release-ui&gt;''/ui.dm]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.dm/ ''&lt;maven-snapshots-ui&gt;''/ui.dm]
-|-
-|  Reports
-| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
-|-
-|  Design
-| Enterprise Architect: 10- Context View/WP2 subsection/ui.dm
-|-
+| Maven Site
+| https://universaal.github.io/ui/ui.dm/index.html
 |}
 
 ==Features==
@@ -74,6 +57,6 @@ the configuration of the ui.dm is mainly done through java's system properties (
 :'''ui.dm.loadAllServices''': to be used only for testing purposes, when set the DM will load and display all resitered profiles for InitialDialogServie.
 
 the main configuration folder is called ui.dm and it may contain some configuration files:
-:'''main_menu_<userID>[_<2letterLocale>].txt''':old style main menu definition (see [https://github.com/universAAL/platform/wiki/UI-Bus-%28Details%29#Calling_the_Lighting_UI_Client_from_Dialog_Manager| tutotial] for more information about the format).
+:'''main_menu_<userID>[_<2letterLocale>].txt''':old style main menu definition (see [https://github.com/universAAL/platform/wiki/UI-Bus-%28Details%29#Calling_the_Lighting_UI_Client_from_Dialog_Manager| tutorial] for more information about the format).
 :'''mainmenu_<userID>[_<2letterLocale>].txt''': profiling store of main menu items done through service calls.
 :'''persistency''': folder containing the pending messages and pending messages for the user (the later in case of DM fail).
