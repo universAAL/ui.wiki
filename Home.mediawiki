@@ -1,5 +1,5 @@
-{| class="uaal_project_id_card" border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Links of Interest 
+{|
+! align="left" colspan="2" | Links of Interest 
 |-
 | Pax Composite Bundle
 | -
