@@ -6,36 +6,20 @@ UI bus enables communication between applications (residing in application layer
 It takes the adaption parameters from the Dialog Manager and finds the UI Handler that is most suitable to process a certain UI request. 
 
 ==Bundles==
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artifact: ''UI Bus''
+{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''UI Bus''
 |-
-|  Maven artefact
+| Maven artefact
 | org.universAAL.middleware / mw.bus.ui {.core/.osgi}
 |-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.middleware/mw.bus.ui.osgi/x.y.0/composite
+| Pax Composite bundle
+| scan-composite:mvn:org.universAAL.middleware/mw.bus.ui.osgi/'''x.y'''.0/composite
 |-
-|  SVN Address
-| [http://forge.universaal.org/svn/middleware/trunk/middleware.core/mw.bus.ui.core/ ''&lt;svn&gt;''/middleware/trunk/middleware.core/mw.bus.ui.core]<br>[http://forge.universaal.org/svn/middleware/trunk/middleware.osgi/mw.bus.ui.osgi/ ''&lt;svn&gt;''/middleware/trunk/middleware.osgi/mw.bus.ui.osgi]
+| Karaf Feature
+| -
 |-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.ui.core/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.ui.core/]<br>[http://depot.universaal.org/hudson/job/middleware/org.universAAL.middleware$mw.bus.ui.osgi/ ''&lt;ci-middleware&gt;''/org.universAAL.middleware$mw.bus.ui.osgi/]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/middleware/site/middleware.core/mw.bus.ui.core/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.core/mw.bus.ui.core/apidocs/index.html]<br>[http://depot.universaal.org/hudson/job/middleware/site/middleware.osgi/mw.bus.ui.osgi/apidocs/index.html ''&lt;ci-middleware&gt;''/site/middleware.osgi/mw.bus.ui.osgi/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.ui.core/ ''&lt;maven-release-middleware&gt;''/mw.bus.ui.core]<br>[http://depot.universaal.org/maven-repo/releases/org/universAAL/middleware/mw.bus.ui.osgi/ ''&lt;maven-release-middleware&gt;''/mw.bus.ui.osgi]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.ui.core/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.ui.core]<br>[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/middleware/mw.bus.ui.osgi/ ''&lt;maven-snapshots-middleware&gt;''/mw.bus.ui.osgi]
-|-
-|  Reports
-| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
-|-
-|  Design
-| Enterprise Architect: 10- Context View/WP2 subsection/mw.bus.ui
-|-
+| Maven Site
+| https://universaal.github.io/middleware/middleware.osgi/mw.bus.ui.osgi/index.html
 |}
 
 ==Features==
