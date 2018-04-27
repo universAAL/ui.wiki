@@ -363,7 +363,7 @@ UI Handlers provide at the registration time info about themselves. This way the
 
 <u>Detailed design decisions</u>
 
-Personas (as fictional and super-typical characterization of user created to represent user group) have become an increasingly popular way to customize, incorporate and share the research about users [[#Footnotes|<sup>&#91;1&#93;</sup>]].
+Personas (as fictional and super-typical characterization of user created to represent user group) have become an increasingly popular way to customize, incorporate and share the research about users [[Design-Decisions#Footnotes|<sup>&#91;9&#93;</sup>]].
 Note: more about Personas can also be found here: [http://en.wikipedia.org/wiki/Persona_%28marketing%29 Persona on Wikipedia]
 
 In universAAL deliverable D1.1. (Reference Use Cases for AAL) that can be found here: [http://www.universaal.org/index.php?option=com_content&view=article&id=66&Itemid=15 universAAL Deliverables] Persona ''Peter'' is used to address Assisted Person, and Persona ''Jack'' is used to denote his son.
@@ -436,4 +436,6 @@ Example UI Handlers that are planned in scope of universAAL are:
 |[7]||Langley, P.: User Modeling in Adaptive Interfaces. In: Proc. Seventh International Conference on User Modeling, pp. 357–370. Springer, Heidelberg (1999)
 |- valign="top"
 |[8]||Looije, R., te Brake, G., Neerincx, M.: Usability Engineering for Mobile Maps. In: Proc. International Conference on Mobile Technology, Applications, and Systems (Mobility 2007), pp. 532–539 (2007):
+|- valign="top"
+|[9]||C. LeRouge, J. Ma, S. Sneha, K. Tolle, User profiles and personas in the design and development of consumer health technologies, International Journal of Medical Informatics, 2011.
 |}
