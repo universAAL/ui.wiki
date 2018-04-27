@@ -74,6 +74,6 @@ the configuration of the ui.dm is mainly done through java's system properties (
 :'''ui.dm.loadAllServices''': to be used only for testing purposes, when set the DM will load and display all resitered profiles for InitialDialogServie.
 
 the main configuration folder is called ui.dm and it may contain some configuration files:
-:'''main_menu_<userID>[_<2letterLocale>].txt''':old style main menu definition (see [http://forge.universaal.org/wiki/support:RD_Handling_User_Interaction#Calling_the_Lighting_UI_Client_from_Dialog_Manager| tutotial] for more information about the format).
+:'''main_menu_<userID>[_<2letterLocale>].txt''':old style main menu definition (see [https://github.com/universAAL/platform/wiki/UI-Bus-%28Details%29#Calling_the_Lighting_UI_Client_from_Dialog_Manager| tutotial] for more information about the format).
 :'''mainmenu_<userID>[_<2letterLocale>].txt''': profiling store of main menu items done through service calls.
 :'''persistency''': folder containing the pending messages and pending messages for the user (the later in case of DM fail).
