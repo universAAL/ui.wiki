@@ -1,42 +1,24 @@
-==SMS handler (ui.handler.sms)==
-
-===Black box description===
+==Black box description==
 Handles abstract UI presentation coming from the applications and presents it to the user in form of SMS (Short Message Service) message.
 
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''SMS UI Handler''
+==Bundles==
+{|
+! align="left" colspan="2" | Artefact: ''SMS UI Handler''
 |-
-|  Maven artefact
+| Maven artefact
 | org.universAAL.ui / ui.handler.sms
 |-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.ui/ui.handler.sms/x.y.0/composite
+| Pax Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.handler.sms/'''x.y'''.0/composite
 |-
-|  SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.sms ''&lt;svn&gt;''/uaal_ui/trunk/handler.sms]
+| Karaf Feature
+| uAAL-UI.handler.sms
 |-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.sms/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.sms/]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.sms/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.handler.sms/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.sms/ ''&lt;maven-release-ui&gt;''/ui.handler.sms]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.sms/ ''&lt;maven-snapshots-ui&gt;''/ui.handler.sms]
-|-
-|  Reports
-| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
-|-
-|  Design
-| Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.sms
-|-
+| Maven Site
+| https://universaal.github.io/ui/ui.handler.sms/index.html
 |}
 
-===Features===
+==Features==
 Handles dialogs containing sms message and a number to send this message to and forwards it via designated SMS Gateway server to the receiver's mobile phone.
 This UI handler is somewhat specific in sense that it is not full-scale UI Handler (it does not have the capability to render all abstract representations of the UI data model). 
 It uses bulksms server to forward SMS messages internationaly.
@@ -69,6 +51,6 @@ uiRequest.setPresentationModality(Modality.sms);
 sendUIRequest(uiRequest);
 ```
 
-===Design decisions & specification===
+==Design decisions==
 Since SMS is also one of the identified I/O channels for delivering information to the end user it is a responsibility of this expert group to address it.
 
