@@ -1,42 +1,24 @@
-== GUI-based interaction using Java Swing (ui.handler.gui.swing)==
-
-===Black box description===
+==Black box description==
 The new GUI UI Handler is a GUI based UI Handler that is meant to be used on nodes that control display and are responsible for the interaction with the end (human) user via computer, a TV screen or even mobile device. 
 
-===Bundles===
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''GUI UI Handler Swing''
+==Bundles==
+{|
+! align="left" colspan="2" | Artefact: ''GUI UI Handler Swing''
 |-
-|  Maven artefact
+| Maven artefact
 | org.universAAL.ui / ui.handler.gui.swing
 |-
-|  OSGi Composite bundle
-| scan-composite:mvn:org.universAAL.ui/ui.handler.gui.swing/x.y.0/composite
+| Pax Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.handler.gui.swing/'''x.y'''.0/composite
 |-
-|  SVN Address
-| [http://forge.universaal.org/svn/uaal_ui/trunk/handler.gui.swing ''&lt;svn&gt;''/uaal_ui/trunk/handler.gui.swing]
+| Karaf Feature
+| uAAL-UI.handler.gui.swing
 |-
-|  Continuous Integration
-| [http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.handler.gui.swing/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.handler.gui.swing/]
-|-
-|  Javadoc
-| [http://depot.universaal.org/hudson/job/ui/site/ui.handler.gui.swing/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.handler.gui.swing/apidocs/index.html]
-|-
-|  Maven Release Repository
-| [http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.handler.gui.swing/ ''&lt;maven-release-ui&gt;''/ui.handler.gui.swing]
-|-
-|  Maven Snapshot Repository
-| [http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.handler.gui.swing/ ''&lt;maven-snapshots-ui&gt;''/ui.handler.gui.swing]
-|-
-|  Reports
-| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
-|-
-|  Design
-| Enterprise Architect: 10- Context View/WP2 subsection/ui.handler.swing
-|-
+| Maven Site
+| https://universaal.github.io/ui/ui.handler.gui.swing/index.html
 |}
 
-===Features===
+==Features==
 <u>Default Look and Feel package</u>
 
 *Divides layout in 4 areas: top(for title), bottom(for general purpose buttons), main(for controls form) and right(for submit buttons)
@@ -52,12 +34,12 @@ The handler will resolve URLs, remote (like "http://server/file.extension"), abs
 
 The handler enables easy [[UI-Handler-GUI-Swing-(LAF-Packages)| implementation of look and feel packages]].
 
-===Design decisions & specification===
+==Design decisions==
 <!--The main difference with the [[Common UIs#GUI-based interaction using Java Swing .28ui.handler.gui.29|"old handler"]] is that it-->This handler is based on an Hierarchical Model View Controller (HMVC) methodology, explained in [http://www.slideshare.net/wths/paper-alejandro-medrano this paper]. This paradigm enables the handler to easily include plugin components such as look and feel packages and/or [[Design Decisions#UI Model| UI Model]] extensions.
 
 This implementation will be useful to later extract a "Meta Handler HMVC" library that will easily enable developers to create handlers with the HMVC approach.
 
-====Configuration====
+===Configuration===
 The configuration of the handler is mainly done in the .properties file located in configurations/ui.handler.gui.swing folder
 *renderer.properties (or *.property, each .property file will create a handler instance)
 :'''gui.location''': The location of the screen rendering the GUI (default=Unknown).
