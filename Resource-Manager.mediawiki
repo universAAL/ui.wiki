@@ -1,0 +1,84 @@
+==Black box description==
+The Resource Manager provides Resources for UI Handlers to use. Resources are retrieved from common universAAL configuration directory via HTTP requests.
+<!--
+Please note that there are currently two versions available with one going to be deprecated and replaced by the other. The description below is mostly for version 1 and will be updated soon.-->
+
+==Bundles==
+{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
+! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Resource Manager''
+|-
+|  Maven artefact
+| <!--Version 1:--> org.universAAL.ui / ui.resource.server<!--<br>Version 2:<br>org.universAAL.ui / ui.resource.manager<br>org.universAAL.ui / ui.resource.manager.client-->
+|-
+|  OSGi Composite bundle
+| <!--Version 1:--> scan-composite:mvn:org.universAAL.ui/ui.resource.server/x.y.0/composite<!--<br>Version 2:<br>scan-composite:mvn:org.universAAL.ui/ui.resource.manager/x.y.0/composite<br>scan-composite:mvn:org.universAAL.ui/ui.resource.manager.client/x.y.0/composite-->
+|-
+|  SVN Address
+| <!--Version 1: -->[http://forge.universaal.org/svn/uaal_ui/trunk/resource.server''&lt;svn&gt;''/uaal_ui/trunk/resource.server]
+|-
+|  Continuous Integration
+| <!--Version 1: -->[http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.resource.server/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.resource.server/]
+|-
+|  Javadoc
+| <!--Version 1: -->[http://depot.universaal.org/hudson/job/ui/site/ui.resource.server/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.resource.server/apidocs/index.html]
+|-
+|  Maven Release Repository
+| <!--Version 1: -->[http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.resource.server/ ''&lt;maven-release-ui&gt;''/ui.resource.server]
+|-
+|  Maven Snapshot Repository
+| <!--Version 1: -->[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.resource.server/ ''&lt;maven-snapshots-ui&gt;''/ui.resource.server]
+|-
+|  Reports
+| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
+|-
+|  Design
+| Enterprise Architect: 10- Context View/WP2 subsection/ui.resource.server
+|-
+|}
+
+==Features==
+* Resources are stored in common universAAL configurations folder.
+* Resources are available (for UI Handlers to obtain) via HTTP GET/POST requests.
+* The response (result) of the request for resource indicates appropriate MIME type through the Content-Type field of the HTTP Header.
+<!--Version 2 has the following additional features:
+* Management of different concrete resources for a more generic ''presentation URI'' that  stands for a set of concrete resources.
+* Discovery via Service Bus to get the URL of the Resource Manager dynamically.
+* Additional component ''ui.resource.manager.client'' to simplify access from applications to the Resource Manager
+-->
+==Design decisions==
+
+===Guidelines for application developers:===
+1. store desired resources in ..configurations/ResourceServer/YourServiceSpecificFolder/YourServiceSpecificResource.extension
+Although you can store your service specific resources directly in ResourceServer folder the best practice is to make a separate folder for each service, additionally you can make arbitrary number of subfolders.
+Hint: for internationalization support you can make subfolders according to user.language properties and compose arbitrary URLs using System.getProperty("user.language)".
+
+2. pass the right URL in the Forms describing your interface. The URL can ether start with file separator or not (in both cases it will be correctly resolved).
+e.g. if you have stored a resource in the folder as in step 1, you will need to pass following String as URL: "/YourServiceSpecificFolder/YourServiceSpecificResource.extension" or "YourServiceSpecificFolder/YourServiceSpecificResource.extension"
+
+3. for text based resources (translations to different languages) it is envisaged that 
+* a) if you want that application does NOT decide on the language, you should put '''NULL to Language field''' while constructing UIRequest (carrying your dialog to the user)
+the applications only state the key of the text entry and that the UI Fw adds appropriate translation (based on the user preference on language)
+the key should be in the following format "'''mvn:application_artefact_group_id/application_artefact_id/version#your_text_entry_specific_key'''"
+e.g. "mvn:org.universAAL.AALapplication/tracker.server/1.3.0#UIProvider.mainTitle"
+* b) if you want that application retain the decision then just put the desired language to the UIRequest constructor
+
+===Guidelines for UI Handler developers:===
+* resolve URL comming in the Forms to the resources exposed via HTTP.
+e.g. if 
+"/YourServiceSpecificFolder/YourServiceSpecificResource.extension" or "YourServiceSpecificFolder/YourServiceSpecificResource.extension" is referenced in the URL this resource is obtained by following HTTP request: "http://IP:org.osgi.service.http.port/resources/YourServiceSpecificFolder/YourServiceSpecificResource.extension"
+
+''Possible Return values:''
+# 400 if nothing is provided for resource URI (meaning BAD_REQUEST is returned)
+# 401 if unauthorized request for Resource is received
+# 404 if requested resource is not found (see Figure below)
+# 200 ok if requested resource is found
+
+[[bad_url.png|500px|center]]
+
+==Implementation==
+Servlet exposing resources is registered on "/resources" URI. 
+
+The IP and port number are determined by the configuration used by servlet container (Jetty through the ri.servicegateway library), make sure you read how to configure your specific version of this component for the specific container, but generaly:
+
+* In Apache Felix this means editing the system properties (..runner/felix/system.properties) with parameter ''org.osgi.service.http.port''.
+* In Apache Karaf this means editing the Jetty.xml file (in etc/ folder) the tag for ''jetty.port''.
