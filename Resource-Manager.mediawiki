@@ -4,36 +4,20 @@ The Resource Manager provides Resources for UI Handlers to use. Resources are re
 Please note that there are currently two versions available with one going to be deprecated and replaced by the other. The description below is mostly for version 1 and will be updated soon.-->
 
 ==Bundles==
-{|  border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Resource Manager''
+{|
+! align="left" colspan="2" | Artefact: ''Resource Manager''
 |-
-|  Maven artefact
-| <!--Version 1:--> org.universAAL.ui / ui.resource.server<!--<br>Version 2:<br>org.universAAL.ui / ui.resource.manager<br>org.universAAL.ui / ui.resource.manager.client-->
+| Maven artefact
+| org.universAAL.ui / ui.resource.server
 |-
-|  OSGi Composite bundle
-| <!--Version 1:--> scan-composite:mvn:org.universAAL.ui/ui.resource.server/x.y.0/composite<!--<br>Version 2:<br>scan-composite:mvn:org.universAAL.ui/ui.resource.manager/x.y.0/composite<br>scan-composite:mvn:org.universAAL.ui/ui.resource.manager.client/x.y.0/composite-->
+| Pax Composite bundle
+| scan-composite:mvn:org.universAAL.ui/ui.resource.server/'''x.y'''.0/composite
 |-
-|  SVN Address
-| <!--Version 1: -->[http://forge.universaal.org/svn/uaal_ui/trunk/resource.server''&lt;svn&gt;''/uaal_ui/trunk/resource.server]
+| Karaf Feature
+| uAAL-UI.resource.server
 |-
-|  Continuous Integration
-| <!--Version 1: -->[http://depot.universaal.org/hudson/job/ui/org.universAAL.ui$ui.resource.server/ ''&lt;ci-ui&gt;''/org.universAAL.ui$ui.resource.server/]
-|-
-|  Javadoc
-| <!--Version 1: -->[http://depot.universaal.org/hudson/job/ui/site/ui.resource.server/apidocs/index.html ''&lt;ci-ui&gt;''/site/ui.resource.server/apidocs/index.html]
-|-
-|  Maven Release Repository
-| <!--Version 1: -->[http://depot.universaal.org/maven-repo/releases/org/universAAL/ui/ui.resource.server/ ''&lt;maven-release-ui&gt;''/ui.resource.server]
-|-
-|  Maven Snapshot Repository
-| <!--Version 1: -->[http://depot.universaal.org/maven-repo/snapshots/org/universAAL/ui/ui.resource.server/ ''&lt;maven-snapshots-ui&gt;''/ui.resource.server]
-|-
-|  Reports
-| [http://universaal.org/images/stories/deliverables/D2.3-D.pdf D2.3D(III)]
-|-
-|  Design
-| Enterprise Architect: 10- Context View/WP2 subsection/ui.resource.server
-|-
+| Maven Site
+| https://universaal.github.io/ui/ui.resource.server/index.html
 |}
 
 ==Features==
