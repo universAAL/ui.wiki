@@ -13,8 +13,8 @@ It adds persistency to the dialogues exchanged between application and users so 
 When adding adaptation parameters to the UIRequests (arriving from the UICallers) it also adds most current user location to it (if it is up to date - since this iformation is constantly refreshed and has an expiration time that is configurable in DM) enabling follow me scenario (since this information is also used within ui bus strategy when determining best suited UI Handler.
 
 ==Bundles==
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''Dialog Manger''
+{|
+! align="left" colspan="2" | Artefact: ''Dialog Manger''
 |-
 | Maven artefact
 | org.universAAL.ui / ui.dm
