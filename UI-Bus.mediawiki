@@ -6,8 +6,8 @@ UI bus enables communication between applications (residing in application layer
 It takes the adaption parameters from the Dialog Manager and finds the UI Handler that is most suitable to process a certain UI request. 
 
 ==Bundles==
-{| border="1" style="cellspacing=0; bordercolor=gray; align=left; valign=top;"
-! align="left" bgcolor="#DDDDDD" colspan="2" | Artefact: ''UI Bus''
+{| 
+! align="left" colspan="2" | Artefact: ''UI Bus''
 |-
 | Maven artefact
 | org.universAAL.middleware / mw.bus.ui {.core/.osgi}
