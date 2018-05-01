@@ -25,9 +25,9 @@
 
 ==Definition==
 
-This group identifies solutions for explicit interaction between a human user and uSpaces. This goes beyond the traditional human-computer interaction (HCI) where the interaction is usually assumed to be bound to one single computer and its peripherals. We address the shift of paradigm from HCI to ''HEI'' &ndash; human-environment interaction[[Home#Footnotes|<sup>&#91;1&#93;</sup>]].
+This group identifies solutions for explicit interaction between a human user and uSpaces. This goes beyond the traditional human-computer interaction (HCI) where the interaction is usually assumed to be bound to one single computer and its peripherals. We address the shift of paradigm from HCI to ''HEI'' &ndash; human-environment interaction <ref>Encarnação J (2007)  ''HEI!: the human environment interaction''. In LNCS 4557: Human Interface and the Management of Information. Springer, Berlin / Heidelberg, 623-631.</ref>.
 
-HEI, however, includes both the ''implicit'' and the ''explicit'' interaction. In universAAL, the Service Infrastructure and Context Management expert groups deal with the implicit interaction in uSpaces, and the User Interaction Management (UIM) expert group is responsible for the explicit interaction which stayed in the shadow of implicit interaction for a long time[[Home#Footnotes|<sup>&#91;2&#93;</sup>]]. With the proliferation of (multi-)touch sensing, big displays as well as small displays embedded in all possible devices, and new interaction forms supported by special devices (e.g. Nintendo WiiMote and Microsoft Kinect) on one side, and progresses in speech recognition, natural language processing, and gesture recognition on the other side, explicit user interaction in smart environments is becoming more and more important.
+HEI, however, includes both the ''implicit'' and the ''explicit'' interaction. In universAAL, the Service Infrastructure and Context Management expert groups deal with the implicit interaction in uSpaces, and the User Interaction Management (UIM) expert group is responsible for the explicit interaction which stayed in the shadow of implicit interaction for a long time <ref>To satisfy the core requirement that intelligent environments should automatically react to the contextual changes as far as reasonable, researchers were mostly focused on capturing changes in the context and providing mechanisms for automatic reaction upon such changes.</ref>. With the proliferation of (multi-)touch sensing, big displays as well as small displays embedded in all possible devices, and new interaction forms supported by special devices (e.g. Nintendo WiiMote and Microsoft Kinect) on one side, and progresses in speech recognition, natural language processing, and gesture recognition on the other side, explicit user interaction in smart environments is becoming more and more important.
 
 ==Relationship to the Concrete Architecture==
 
@@ -51,10 +51,5 @@ In case of the UIM expert group, the following abstract building blocks from the
 ** [[UI Handler SMS]]
 ** [[UI Handler WEB]]
 
-== Footnotes ==
-{|
-|- valign="top"
-|[1]||Encarnação J (2007)  ''HEI!: the human environment interaction''. In LNCS 4557: Human Interface and the Management of Information. Springer, Berlin / Heidelberg, 623-631.
-|- valign="top"
-|[2]||To satisfy the core requirement that intelligent environments should automatically react to the contextual changes as far as reasonable, researchers were mostly focused on capturing changes in the context and providing mechanisms for automatic reaction upon such changes.
-|}
+== References ==
+<references/>
