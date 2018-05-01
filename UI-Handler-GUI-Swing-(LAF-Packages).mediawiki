@@ -46,7 +46,7 @@ To use your LAF package, remember to include the jar library (in maven reference
 Also edit the LookandFeel.package property to point to the desired package.
 
 ==LAF creation Methods==
-To create your new LAF we strongly recommend to read the UI Guidelines published in D4.1D and available in [https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_5dfb4 User Interaction Guidelines for AAL Services]
+To create your new LAF we strongly recommend to read the UI Guidelines published in D4.1C, Part III and available in [http://depot.universaal.org/Documents/D4.1C%20-%20Innovative%20AAL%20Service%20spec%20-%20release%201.0.pdf User Interaction Guidelines for AAL Services]
 
 LAF packages consist in a java library, in a JAR file (they aren't bundles).
 

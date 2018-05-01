@@ -258,7 +258,7 @@ The UCH defines a security model for the handling of user+device profiles: On th
 
 === Mpower approach===
 For interaction with the users two Proof of Concept applications (POCAs) were develop mainly to demonstrate the Mpower platform. Norwegian POCA demonstrates dynamic sharing of individual plans and information while Polish POCA demonstrates interconnectivity and integration of smart home technologies. Those applications are not open sourced, unlike previously mentioned services. Those POCAs are too closely related with the services which they demonstrate. Almost all UI components are used just for the visualization of the specific data (e.g. Door-, PulseOximeter-, Temperature- Gadgets). 
-Users interact with them (with the system) via GUI, mouse, keyboard and touch screen so there is no support for spoken or body language. For more information see Screenshots and demonstration videos of Mpower POCAs here: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_3e619  
+Users interact with them (with the system) via GUI, mouse, keyboard and touch screen so there is no support for spoken or body language.<!--For more information see Screenshots and demonstration videos of Mpower POCAs here: https://project.sintef.no/eRoom/ikt/ICT-20097-ICTAgeing/0_3e619  -->
 For this reason Mpower has no major components on which the UI Framework group description can be applied on. 
 
 === Oasis approach===
