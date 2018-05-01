@@ -51,8 +51,10 @@ To create your new LAF we strongly recommend to read the UI Guidelines published
 LAF packages consist in a java library, in a JAR file (they aren't bundles).
 
 If there are any resources needed, such as images or sounds, they should be embedded in the generated Jar file. To do this just inclide the files in the src/main/resources folder, maven will encapsulate them for you. To access such resources use the following snippet:
+```java
  getClass().getResource("<file>");
-where <file> is the route to the file with root in src/main/resources.
+```
+where &lt;file&gt; is the route to the file with root in src/main/resources.
 
 ===Extending the defaultLAF method===
 To create your own Look and feel (LAF) package, you may at first whant to tweak a bit the default LAF, whether it's just the colours or the layout.
